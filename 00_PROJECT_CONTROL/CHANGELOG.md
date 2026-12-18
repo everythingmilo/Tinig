@@ -1,7 +1,7 @@
 # Changelog
 
 ## 2026-12-18 — Curriculum architecture milestone opened
-- Clarified that Tinig has an MVP curriculum outline (rhythm A1–A5, pitch A1–A5, mixed capstone) but not a fully mapped/authored course.
+- Clarified that Tinig has an MVP curriculum outline (rhythm A1–A5, pitch B1–B5, mixed capstone) but not a fully mapped/authored course.
 - Added PRE-014 and a dedicated curriculum architecture assignment for Claude. Claude's first task is an independent proposal/review, not coding or direct edits to shared project documents.
 - Updated master context, project brief, decision log, task registry, active handoff, product strategy, MVP learning spec, research plan, roadmap, and open questions.
 - Recorded the owner's successful browser smoke-test of R1; physical-device and novice-user validation remain open.
