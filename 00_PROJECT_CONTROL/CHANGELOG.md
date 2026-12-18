@@ -30,3 +30,9 @@
 - Preserved supplied research inputs.
 - Recorded RES-002 duplicate-ID/path collision and missing RES-001/RES-003.
 - Added initial research synthesis and open questions.
+
+
+## 2026-12-18 — Corrected source archive completed
+- Archived the corrected Assignment A (RES-002) and Assignment B (RES-003) raw uploads under `01_RESEARCH/source_inputs/` using their original filenames.
+- Fetched both files back from GitHub and verified exact text equality and matching Git blob SHAs against the uploaded sources.
+- Marked PRE-010 complete and advanced the active handoff to evidence verification, browser-audio feasibility, and first-lesson prototyping.
