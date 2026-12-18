@@ -66,12 +66,16 @@ button{font:inherit;cursor:pointer}button:focus-visible,[tabindex]:focus-visible
     setStage(n);
   }
   async function readyAudio() {
+    if (audioContext && audioContext.state === "closed") {
+      audioContext = null;
+      masterGain = null;
+    }
     if (!audioContext) {
       const AudioCtor = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtor) throw new Error("Web Audio is unavailable");
       audioContext = new AudioCtor();
       masterGain = audioContext.createGain();
-      masterGain.gain.value = 0.65;
+      masterGain.gain.value = Number(el("volume").value) / 100;
       masterGain.connect(audioContext.destination);
     }
     if (audioContext.state === "suspended") await audioContext.resume();
