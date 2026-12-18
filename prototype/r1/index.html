@@ -43,79 +43,179 @@ button{font:inherit;cursor:pointer}button:focus-visible,[tabindex]:focus-visible
 </div>
 </div>
 <script>
-(function(){
-const $=id=>document.getElementById(id);
-let ctx=null, activeNodes=[], stage=0, chosen=null, built=[];
-const screens=[
-{title:"Find the steady beat.",sub:"Music moves in patterns. First, let's find the part that keeps a steady pulse underneath."},
-{title:"Which part stays steady?",sub:"Listen to the layered example again if you need to. What keeps an even spacing?"},
-{title:"Build the pulse.",sub:"Place the four steady beats in order. Then add the extra rhythm sounds."},
-{title:"A new pattern. Your turn.",sub:"This example is different. Can you still find the steady pulse?"}
-];
-function audio(){
- if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error("Web Audio is not supported in this browser.");ctx=new AC();}
- if(ctx.state==="suspended")return ctx.resume();return Promise.resolve();
-}
-function tone(time,freq,duration,type,volume){
- const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=type||"sine";osc.frequency.setValueAtTime(freq,time);
- gain.gain.setValueAtTime(0.0001,time);gain.gain.exponentialRampToValueAtTime(volume||0.09,time+0.008);gain.gain.exponentialRampToValueAtTime(0.0001,time+duration);
- osc.connect(gain);gain.connect(ctx.destination);osc.start(time);osc.stop(time+duration+0.02);activeNodes.push(osc);
-}
-function click(time,accent){tone(time,accent?880:620,0.09,"triangle",accent?0.10:0.065);}
-function stop(){activeNodes.forEach(n=>{try{n.stop()}catch(e){}});activeNodes=[];}
-async function playPattern(kind){
- try{await audio();stop();$("soundState").textContent="Sound ready";
- const start=ctx.currentTime+0.08, beat=.58;
- for(let i=0;i<4;i++)click(start+i*beat,i===0);
- if(kind==="layer"){tone(start+.29,390,.07,"sine",.045);tone(start+1.45,390,.07,"sine",.045);}
- if(kind==="new"){tone(start+.29,430,.07,"sine",.045);tone(start+.87,430,.07,"sine",.045);tone(start+1.74,430,.07,"sine",.045);}
- }catch(e){$("soundState").textContent="Sound unavailable";alert("Audio could not start. Check your device volume and try pressing Play again.");}
-}
-$("playPulse").addEventListener("click",()=>playPattern("pulse"));
-$("playLayer").addEventListener("click",()=>playPattern("layer"));
-$("replayHint").addEventListener("click",()=>playPattern("layer"));
-function updateProgress(){ $("progress").style.width=([20,45,70,90,100][stage])+"%";const li=$("steps").children;for(let i=0;i<li.length;i++){li[i].className=i===stage?"active":i<stage?"done":"";}}
-function setScreen(markup){$("screen").innerHTML=markup;updateProgress();}
-function question(){
- stage=1;chosen=null;setScreen('<div class="eyebrow">STAGE 2 · SPOT THE BEAT</div><h1 class="title">Which part stays steady?</h1><p class="sub">Listen to the pulse and the extra sounds together. Choose the part that keeps an even spacing.</p><div class="panel"><h2>Hear it again</h2><p>The extra sounds may move around. The beat keeps its regular pulse.</p><button class="play secondary" id="again">▶ Replay pulse + rhythm</button><div class="options"><button class="option" data-answer="rhythm">The extra sounds</button><button class="option" data-answer="beat">The evenly spaced pulse</button></div><div class="feedback" id="feedback" role="status"></div><div class="actions"><button class="quiet" id="back">← Back</button><button class="continue" id="next" disabled>Continue →</button></div></div>');
- $("again").onclick=()=>playPattern("layer");$("back").onclick=welcome;
- document.querySelectorAll("[data-answer]").forEach(b=>b.onclick=()=>{chosen=b.dataset.answer;document.querySelectorAll("[data-answer]").forEach(x=>x.classList.toggle("selected",x===b));const good=chosen==="beat";$("feedback").className="feedback show";$("feedback").textContent=good?"Exactly. The beat is the steady pulse. The rhythm is the pattern of sounds played around it.":"Not quite. Listen for the evenly spaced pulse underneath. The extra sounds can change, but the beat keeps going.";document.querySelectorAll("[data-answer]").forEach(x=>x.classList.toggle(x.dataset.answer==="beat"?"correct":"wrong",good&&x.dataset.answer==="beat"));$("next").disabled=!good;});$("next").onclick=construction;
-}
-function welcome(){stage=0;setScreen('<div class="eyebrow">RHYTHM · LESSON 1</div><h1 class="title">Find the steady beat.</h1><p class="sub">Music moves in patterns. First, let\'s find the part that keeps a steady pulse underneath.</p><div class="panel"><h2>Listen closely</h2><p>Start with a steady pulse. Then hear what happens when another rhythm joins it.</p><div class="listen-row"><div class="listen-card"><strong>1. The pulse</strong><span>Evenly spaced sounds</span><button class="play secondary" id="playPulse">▶ Play pulse</button></div><div class="listen-card"><strong>2. Pulse + rhythm</strong><span>Extra sounds join the pulse</span><button class="play secondary" id="playLayer">▶ Play both</button></div></div><div class="visual"><div class="visual-label"><span>What to listen for</span><span>4 steady beats</span></div><div class="beats"><div class="beat on">1</div><div class="beat on">2</div><div class="beat on">3</div><div class="beat on">4</div></div><div class="legend"><span><i class="dot"></i>Steady pulse</span><span><i class="dot gold"></i>Extra rhythm sounds</span></div></div><div class="actions"><button class="quiet" id="replayHint">Replay examples any time</button><button class="continue" id="toQuestion">I’m ready →</button></div></div>');
- $("playPulse").onclick=()=>playPattern("pulse");$("playLayer").onclick=()=>playPattern("layer");$("replayHint").onclick=()=>playPattern("layer");$("toQuestion").onclick=question;
-}
-function construction(){
- stage=2;built=[];setScreen('<div class="eyebrow">STAGE 3 · BUILD A PATTERN</div><h1 class="title">Lay down the steady pulse.</h1><p class="sub">Tap each empty space to place a beat marker. Keep the spacing even.</p><div class="panel"><h2>Your four beats</h2><p>Build the regular pulse from left to right.</p><div class="beats" id="buildBeats"><button class="beat" data-i="0" aria-label="Place beat 1">＋</button><button class="beat" data-i="1" aria-label="Place beat 2">＋</button><button class="beat" data-i="2" aria-label="Place beat 3">＋</button><button class="beat" data-i="3" aria-label="Place beat 4">＋</button></div><div id="overlayArea"></div><div class="feedback" id="buildFeedback" role="status"></div><div class="actions"><button class="quiet" id="buildBack">← Back</button><button class="continue" id="buildNext" disabled>Continue →</button></div></div>');
- document.querySelectorAll("#buildBeats button").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.i);if(built.includes(i))built=built.filter(x=>x!==i);else built.push(i);b.classList.toggle("on",built.includes(i));b.textContent=built.includes(i)?String(i+1):"＋";$("buildNext").disabled=built.length!==4;});
- $("buildBack").onclick=question;
- $("buildNext").onclick=()=>{
-  if(!$("overlayArea").dataset.open){
-   $("overlayArea").dataset.open="yes";
-   $("buildFeedback").className="feedback show";
-   $("buildFeedback").textContent="Good. A steady beat has even spacing. Now choose which rhythm layer adds sounds between some of those beats.";
-   $("overlayArea").innerHTML='<h2 style="font-size:18px;margin:18px 0 4px">Add a rhythm layer</h2><p>Which row adds extra sounds between the steady beats?</p><div class="options"><button class="option" data-layer="steady">●　　●　　●　　●</button><button class="option" data-layer="sync">●　·　●　　●　·　●</button><button class="option" data-layer="random">● ·　　● · ·　●</button></div>';
-   document.querySelectorAll("[data-layer]").forEach(b=>b.onclick=()=>{
-    document.querySelectorAll("[data-layer]").forEach(x=>x.classList.toggle("selected",x===b));
-    const good=b.dataset.layer==="sync";
-    $("buildFeedback").textContent=good?"That's it. The extra sounds sit between some beats, while the pulse stays evenly spaced.":"Look for a row with extra sounds between the four steady beat markers. The beat itself does not move.";
-    $("buildFeedback").className="feedback show";
-    $("buildNext").textContent=good?"Try a new example →":"Try again";
-    $("buildNext").onclick=good?capstone:()=>{document.querySelectorAll("[data-layer]").forEach(x=>x.classList.remove("selected"));$("buildFeedback").textContent="Try the row with extra sounds between the steady markers.";};
-   });
-  }else{
-   $("buildFeedback").textContent="Choose the rhythm layer to continue.";
+
+(function () {
+  const el = (id) => document.getElementById(id);
+  let audioContext = null;
+  let nodes = [];
+  let stage = 0;
+  let placed = [];
+  let overlayCorrect = false;
+
+  function setStage(n) {
+    stage = n;
+    el("progress").style.width = [20, 45, 70, 90, 100][n] + "%";
+    const items = el("steps").children;
+    for (let i = 0; i < items.length; i++) {
+      items[i].className = i === n ? "active" : (i < n ? "done" : "");
+    }
   }
- };
-}
-function capstone(){
- stage=3;chosen=null;setScreen('<div class="eyebrow">STAGE 4 · TRY A NEW ONE</div><h1 class="title">Can you find it in a new pattern?</h1><p class="sub">The extra sounds have changed. The steady pulse is still there.</p><div class="panel"><h2>Listen to the new example</h2><p>Listen for the evenly spaced sounds underneath.</p><button class="play secondary" id="newAudio">▶ Play new pattern</button><div class="options"><button class="option" data-final="beat">The evenly spaced pulse</button><button class="option" data-final="extra">The extra sounds between beats</button></div><div class="feedback" id="finalFeedback" role="status"></div><div class="actions"><button class="quiet" id="capBack">← Back</button><button class="continue" id="finish" disabled>Finish lesson →</button></div></div>');
- $("newAudio").onclick=()=>playPattern("new");$("capBack").onclick=construction;
- document.querySelectorAll("[data-final]").forEach(b=>b.onclick=()=>{chosen=b.dataset.final;document.querySelectorAll("[data-final]").forEach(x=>x.classList.toggle("selected",x===b));const good=chosen==="beat";$("finalFeedback").className="feedback show";$("finalFeedback").textContent=good?"You found it. Even when the rhythm changes, the steady beat gives the music its pulse.":"Listen for the sounds that are evenly spaced. The extra sounds can appear between them."; $("finish").disabled=!good;});
- $("finish").onclick=complete;
-}
-function complete(){stage=4;setScreen('<div class="panel finish"><div class="big">♫</div><span class="tag">LESSON COMPLETE</span><h2>You found the pulse.</h2><p>You learned to hear the steady beat beneath a changing rhythm, then used that idea in a new example. That's your first building block of musical understanding.</p><button class="continue" id="restart">Replay this lesson</button></div>');$("restart").onclick=welcome;}
-$("toQuestion").onclick=question;
+  function show(markup, n) {
+    el("screen").innerHTML = markup;
+    setStage(n);
+  }
+  async function readyAudio() {
+    if (!audioContext) {
+      const AudioCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtor) throw new Error("Web Audio is unavailable");
+      audioContext = new AudioCtor();
+    }
+    if (audioContext.state === "suspended") await audioContext.resume();
+  }
+  function stopAudio() {
+    nodes.forEach((node) => { try { node.stop(); } catch (error) {} });
+    nodes = [];
+  }
+  function note(at, frequency, length, volume, wave) {
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    oscillator.type = wave || "triangle";
+    oscillator.frequency.setValueAtTime(frequency, at);
+    gain.gain.setValueAtTime(0.0001, at);
+    gain.gain.exponentialRampToValueAtTime(volume, at + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, at + length);
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+    oscillator.start(at);
+    oscillator.stop(at + length + 0.02);
+    nodes.push(oscillator);
+  }
+  async function play(kind) {
+    try {
+      await readyAudio();
+      stopAudio();
+      el("soundState").textContent = "Sound ready";
+      const start = audioContext.currentTime + 0.08;
+      const beat = 0.58;
+      for (let i = 0; i < 4; i++) note(start + i * beat, i === 0 ? 880 : 620, 0.09, i === 0 ? 0.10 : 0.065);
+      if (kind === "layer") {
+        note(start + 0.29, 390, 0.07, 0.045, "sine");
+        note(start + 1.45, 390, 0.07, 0.045, "sine");
+      }
+      if (kind === "new") {
+        note(start + 0.29, 430, 0.07, 0.045, "sine");
+        note(start + 0.87, 430, 0.07, 0.045, "sine");
+        note(start + 1.74, 430, 0.07, 0.045, "sine");
+      }
+    } catch (error) {
+      el("soundState").textContent = "Sound unavailable";
+      alert("Audio could not start. Check your device volume and press Play again.");
+    }
+  }
+  function welcome() {
+    show(
+      "<div class='eyebrow'>RHYTHM · LESSON 1</div><h1 class='title'>Find the steady beat.</h1><p class='sub'>Music moves in patterns. First, listen for the part that keeps a steady pulse underneath.</p><div class='panel'><h2>Listen closely</h2><p>Start with a steady pulse. Then hear what happens when another rhythm joins it.</p><div class='listen-row'><div class='listen-card'><strong>1. The pulse</strong><span>Evenly spaced sounds</span><button class='play secondary' id='playPulse'>▶ Play pulse</button></div><div class='listen-card'><strong>2. Pulse + rhythm</strong><span>Extra sounds join the pulse</span><button class='play secondary' id='playLayer'>▶ Play both</button></div></div><div class='visual'><div class='visual-label'><span>What to listen for</span><span>4 steady beats</span></div><div class='beats'><div class='beat on'>1</div><div class='beat on'>2</div><div class='beat on'>3</div><div class='beat on'>4</div></div><div class='legend'><span><i class='dot'></i>Steady pulse</span><span><i class='dot gold'></i>Extra rhythm sounds</span></div></div><div class='actions'><button class='quiet' id='replayHint'>Replay examples any time</button><button class='continue' id='toQuestion'>I’m ready →</button></div></div>",
+      0
+    );
+    el("playPulse").onclick = () => play("pulse");
+    el("playLayer").onclick = () => play("layer");
+    el("replayHint").onclick = () => play("layer");
+    el("toQuestion").onclick = question;
+  }
+  function question() {
+    show(
+      "<div class='eyebrow'>STAGE 2 · SPOT THE BEAT</div><h1 class='title'>Which part stays steady?</h1><p class='sub'>Listen to the pulse and the extra sounds together. Choose the part that keeps an even spacing.</p><div class='panel'><h2>Hear it again</h2><p>The extra sounds may move around. The beat keeps its regular pulse.</p><button class='play secondary' id='again'>▶ Replay pulse + rhythm</button><div class='options'><button class='option' data-answer='rhythm'>The extra sounds</button><button class='option' data-answer='beat'>The evenly spaced pulse</button></div><div class='feedback' id='feedback' role='status'></div><div class='actions'><button class='quiet' id='back'>← Back</button><button class='continue' id='next' disabled>Continue →</button></div></div>",
+      1
+    );
+    el("again").onclick = () => play("layer");
+    el("back").onclick = welcome;
+    document.querySelectorAll("[data-answer]").forEach((button) => {
+      button.onclick = () => {
+        const correct = button.dataset.answer === "beat";
+        document.querySelectorAll("[data-answer]").forEach((item) => {
+          item.classList.remove("selected", "correct", "wrong");
+        });
+        button.classList.add("selected", correct ? "correct" : "wrong");
+        el("feedback").className = "feedback show";
+        el("feedback").textContent = correct
+          ? "Exactly. The beat is the steady pulse. The rhythm is the pattern of sounds played around it."
+          : "Not quite. Listen for the evenly spaced pulse underneath. The extra sounds can change, but the beat keeps going.";
+        el("next").disabled = !correct;
+      };
+    });
+    el("next").onclick = build;
+  }
+  function build() {
+    placed = [];
+    overlayCorrect = false;
+    show(
+      "<div class='eyebrow'>STAGE 3 · BUILD A PATTERN</div><h1 class='title'>Lay down the steady pulse.</h1><p class='sub'>Tap each empty space to place a beat marker. Keep the spacing even.</p><div class='panel'><h2>Your four beats</h2><p>Build the regular pulse from left to right.</p><div class='beats' id='buildBeats'><button class='beat' data-i='0' aria-label='Place beat 1'>＋</button><button class='beat' data-i='1' aria-label='Place beat 2'>＋</button><button class='beat' data-i='2' aria-label='Place beat 3'>＋</button><button class='beat' data-i='3' aria-label='Place beat 4'>＋</button></div><div id='overlayArea'></div><div class='feedback' id='buildFeedback' role='status'></div><div class='actions'><button class='quiet' id='buildBack'>← Back</button><button class='continue' id='buildNext' disabled>Continue →</button></div></div>",
+      2
+    );
+    document.querySelectorAll("#buildBeats button").forEach((button) => {
+      button.onclick = () => {
+        const index = Number(button.dataset.i);
+        placed = placed.includes(index) ? placed.filter((value) => value !== index) : placed.concat(index);
+        button.classList.toggle("on", placed.includes(index));
+        button.textContent = placed.includes(index) ? String(index + 1) : "＋";
+        el("buildNext").disabled = placed.length !== 4;
+      };
+    });
+    el("buildBack").onclick = question;
+    el("buildNext").onclick = () => {
+      if (!el("overlayArea").dataset.open) {
+        el("overlayArea").dataset.open = "yes";
+        el("buildFeedback").className = "feedback show";
+        el("buildFeedback").textContent = "Good. A steady beat has even spacing. Now choose which rhythm layer adds sounds between some of those beats.";
+        el("overlayArea").innerHTML = "<h2 style='font-size:18px;margin:18px 0 4px'>Add a rhythm layer</h2><p>Which row adds extra sounds between the steady beats?</p><div class='options'><button class='option' data-layer='steady'>●　　●　　●　　●</button><button class='option' data-layer='sync'>●　·　●　　●　·　●</button><button class='option' data-layer='random'>● ·　　● · ·　●</button></div>";
+        document.querySelectorAll("[data-layer]").forEach((button) => {
+          button.onclick = () => {
+            overlayCorrect = button.dataset.layer === "sync";
+            document.querySelectorAll("[data-layer]").forEach((item) => item.classList.toggle("selected", item === button));
+            el("buildFeedback").className = "feedback show";
+            el("buildFeedback").textContent = overlayCorrect
+              ? "That’s it. The extra sounds sit between some beats, while the pulse stays evenly spaced."
+              : "Look for a row with extra sounds between the four steady beat markers. The beat itself does not move.";
+            el("buildNext").textContent = overlayCorrect ? "Try a new example →" : "Check again";
+          };
+        });
+      } else if (overlayCorrect) {
+        capstone();
+      } else {
+        el("buildFeedback").textContent = "Choose the rhythm layer with sounds between the steady beats.";
+      }
+    };
+  }
+  function capstone() {
+    show(
+      "<div class='eyebrow'>STAGE 4 · TRY A NEW ONE</div><h1 class='title'>Can you find it in a new pattern?</h1><p class='sub'>The extra sounds have changed. The steady pulse is still there.</p><div class='panel'><h2>Listen to the new example</h2><p>Listen for the evenly spaced sounds underneath.</p><button class='play secondary' id='newAudio'>▶ Play new pattern</button><div class='options'><button class='option' data-final='beat'>The evenly spaced pulse</button><button class='option' data-final='extra'>The extra sounds between beats</button></div><div class='feedback' id='finalFeedback' role='status'></div><div class='actions'><button class='quiet' id='capBack'>← Back</button><button class='continue' id='finish' disabled>Finish lesson →</button></div></div>",
+      3
+    );
+    el("newAudio").onclick = () => play("new");
+    el("capBack").onclick = build;
+    document.querySelectorAll("[data-final]").forEach((button) => {
+      button.onclick = () => {
+        const correct = button.dataset.final === "beat";
+        document.querySelectorAll("[data-final]").forEach((item) => item.classList.toggle("selected", item === button));
+        el("finalFeedback").className = "feedback show";
+        el("finalFeedback").textContent = correct
+          ? "You found it. Even when the rhythm changes, the steady beat gives the music its pulse."
+          : "Listen for the sounds that are evenly spaced. The extra sounds can appear between them.";
+        el("finish").disabled = !correct;
+      };
+    });
+    el("finish").onclick = complete;
+  }
+  function complete() {
+    show(
+      "<div class='panel finish'><div class='big'>♫</div><span class='tag'>LESSON COMPLETE</span><h2>You found the pulse.</h2><p>You learned to hear the steady beat beneath a changing rhythm, then used that idea in a new example. That’s your first building block of musical understanding.</p><button class='continue' id='restart'>Replay this lesson</button></div>",
+      4
+    );
+    el("restart").onclick = welcome;
+  }
+  welcome();
 })();
+
 </script>
 </body>
 </html>
