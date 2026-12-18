@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-18 — Milestone 2: First evidence review and product defaults
+- Added RS-01 learning-science and music-pedagogy evidence review with limitations and product implications.
+- Added RS-03 beginner audience and needs assessment; explicitly marked segment and pain points as hypotheses pending interviews.
+- Recorded delegated defaults for the first learner segment, instrument-free interaction, learning outcome, instructional approach, portfolio deployment, and initial device test matrix.
+- Updated product strategy baseline and open-question status.
+- No technical stack selected and no implementation started.
+- Research remains first-pass; supplied competitor claims and missing source references remain unresolved.
+
 ## 2026-12-18 — Preproduction bootstrap
 - Established project control and research structure.
 - Preserved supplied research inputs.
