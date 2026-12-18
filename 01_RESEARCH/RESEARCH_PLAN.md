@@ -1,10 +1,10 @@
 # Research Plan
 
 ## RS-01 — Learning science and music pedagogy (P0)
-Investigate evidence for retrieval practice, distributed/spaced practice, interleaving, feedback, and multimodal learning in music/theory/ear training. Identify outcomes: recognition, discrimination, recall, construction, sight-reading, dictation, audiation, transfer. Deliverable: workstreams/learning-pedagogy.md.
+Use the corrected RES-003 pedagogy and digital curriculum report alongside independent learning-science research. Investigate retrieval practice, spacing, interleaving, cognitive load, audiation/sound-before-symbol, Kodály/Dalcroze/Gordon adaptations, and links among audio, spatial/keyboard, and notation representations. Separate empirical findings from pedagogical frameworks and recommendations. Deliverables: workstreams/learning-pedagogy.md and workstreams/pedagogy-curriculum-review.md.
 
 ## RS-02 — Competitor validation (P1)
-Validate six products in the supplied report: onboarding, lesson structure, feedback, progression, accessibility, platform, pricing, theory depth. Separate direct observation from documentation and secondary reporting. Deliverable: workstreams/competitor-validation.md.
+Use corrected RES-004 to identify the six products and claims to verify: onboarding, lesson structure, feedback, progression, accessibility, platform, pricing, and theory depth. Separate direct observation from official documentation and secondary reporting. Deliverable: workstreams/competitor-validation.md.
 
 ## RS-03 — Beginner needs and positioning (P0)
 Identify beginner segments, learning jobs, barriers, alternatives, and motivation. Competitor feature gaps do not prove demand. Deliverable: workstreams/audience-needs.md.
@@ -17,5 +17,10 @@ Record claim label (FACT/FINDING/INTERPRETATION/RECOMMENDATION/ASSUMPTION/UNKNOW
 
 Prioritize primary research, standards, official documentation/release notes, and direct testing. Secondary sources triangulate; model knowledge is hypothesis generation only.
 
-## Gaps
-RES-001 music_theory_app_research.md and RES-003 music-learning-pedagogy.md are referenced but absent. Two distinct RES-002 Duolingo reports share a target path; do not merge without provenance clarification.
+## Corrected source set
+- RES-002 — Assignment A: Duolingo Product & Learning Experience Analysis.
+- RES-003 — Assignment B: Music Theory Pedagogy & Interactive Digital Lesson Design.
+- RES-004 — Assignment C: Competitor Analysis.
+- RES-001 — music_theory_app_research.md remains missing.
+- The older expanded Duolingo analysis without a declared document ID is supplemental only; do not treat it as another RES-002.
+- See SOURCE_REGISTER.md for version/provenance handling. Exact corrected Assignment A and B raw source files still need archival copying into the GitHub source_inputs directory.
