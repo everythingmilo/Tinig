@@ -17,6 +17,8 @@ Prototype: `prototype/r1/index.html`
 | SM-02 | Press Play pulse | Four evenly spaced tones play | Pending runtime test |
 | SM-02a | Adjust volume slider | Master output level changes without restarting lesson | Code review: pass |
 | SM-02b | Press Stop audio during playback | Scheduled tones stop | Code review: pass |
+| SM-02c | Set volume before first playback | Initial master gain uses the selected slider value | Code review: pass |
+| SM-02d | Recover after AudioContext is closed/interrupted | Closed context is recreated; suspended context is resumed after explicit play | Code review: pass for closed/suspended logic; device runtime pending |
 | SM-03 | Press Play both | Same pulse plus additional sounds | Pending runtime test |
 | SM-04 | Answer recognition correctly | Explanatory feedback appears; Continue enables | Code review: pass |
 | SM-05 | Answer recognition incorrectly | Helpful retry feedback appears; Continue stays disabled | Code review: pass |
