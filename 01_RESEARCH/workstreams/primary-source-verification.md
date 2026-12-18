@@ -84,3 +84,36 @@
 - **Confidence:** High for the reported mathematics experiments.
 - **Limit:** Transfer from mathematics problem-solving to music learning is an inference, not direct evidence.
 
+
+
+### PS-008 — Sound-to-symbol pedagogy and its limits
+- **FINDING:** McPherson and Gabrielsson (2002) review the debate about when notation should be introduced and argue that learners need meaningful musical knowledge to connect sounds to symbols. They also caution against neglecting reading fluency.
+- **FINDING:** Ausman (2022) reviews a limited set of beginning-band studies and reports associations between sound-before-symbol strategies and selected rhythm, ear-playing, and sight-reading outcomes.
+- **INTERPRETATION:** Start new concepts with audible/experiential anchors and connect notation to patterns learners can already hear or distinguish. Do not claim notation must always be delayed or sound-first is universally superior.
+- **Sources:** McPherson & Gabrielsson (2002), “From Sound to Sign,” DOI: 10.1093/acprof:oso/9780195138108.003.0007; Ausman (2022), “Sound Before Symbol Strategies and Beginning Band Performance Skills,” Canadian Journal for New Scholars in Education, 13(2).
+- **Confidence:** Moderate for sound-to-symbol as a design principle; low for universal superiority. Literature review and beginning-instrumental contexts, not a controlled instrument-free app trial.
+
+### PS-009 — Standard notation can be non-intuitive to beginners
+- **FINDING:** Tan, Wakefield, and Jeffries (2009; online 2008) surveyed 50 musically untrained college students and found common incorrect interpretations of notation features relating to notes, rests, duration, pitch, and spacing.
+- **Product implication:** Teach notation conventions explicitly and assess what learners think symbols mean; do not assume the visual form is self-explanatory.
+- **Source:** Psychology of Music 37(1), DOI: 10.1177/0305735608090845. **Confidence:** Moderate for the studied sample; broader population generalization limited.
+
+### PS-010 — Integrated visual/auditory presentation
+- **FINDING:** Owens and Sweller (2008) report experiments applying cognitive-load theory to music instruction; spatially integrating visual text and notation and coordinating auditory and visual information benefited learners under the studied conditions.
+- **Product implication:** Keep related audio, notation, and explanation spatially/temporally connected; introduce only representations needed for the current objective.
+- **Source:** Educational Psychology 28(1), 29–45, DOI: 10.1080/01443410701369146. **Confidence:** Moderate; context-specific experiments, not a mobile-app UI test.
+
+### PS-011 — Pitch notation reading depends on constructing an aural image
+- **FINDING:** Reifinger (2020) describes music reading as translating notation into sounds and presents sequential teaching activities for pitch notation/sight-singing.
+- **Product implication:** Pitch instruction should connect visual representation to anticipated/heard sound, not stop at note-label matching.
+- **Source:** General Music Today 33(3), 21–28, DOI: 10.1177/1048371319891419. **Confidence:** Moderate as pedagogical guidance; not a controlled comparison of app curriculum orders.
+
+### PS-012 — Spaced learning in melody retention
+- **FINDING:** Katz and Wiseheart (first published online 30 Dec 2025; 2026 issue) found better three-week recall for a learned four-phrase melody under spaced versus massed conditions among music students. The two spaced intervals tested did not differ.
+- **Product implication:** Revisit musical material across sessions, but do not copy the study's intervals as a universal Tinig schedule.
+- **Source:** Psychology of Music 54(6), DOI: 10.1177/03057356251401906. **Confidence:** Moderate for the melody-learning context; generalization to beginner ear-training tasks uncertain.
+
+### PS-013 — Retrieval practice in music pedagogy
+- **FINDING / INTERPRETATION:** Wellmann and Torres Skillicorn (2023) propose retrieval practice applications in jazz pedagogy, drawing on wider retrieval research. This is a pedagogical resource, not a controlled trial of Tinig's beginner tasks.
+- **Product implication:** Include low-stakes recall, prediction, and reconstruction and assess them after a delay; distinguish these from immediate recognition.
+- **Source:** Journal of Music Teacher Education 42(2), DOI: 10.1177/87551233221146282. **Confidence:** Moderate as an instructional recommendation; direct Tinig efficacy untested.
