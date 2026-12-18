@@ -59,3 +59,5 @@
 - Updated product strategy, task registry, and active handoff. Hands-on competitor workflow testing remains outstanding.
 
 - Refined R1 audio controls: persistent stop button, master volume slider (including pre-play setting), closed AudioContext recovery, mobile header wrapping, and corrected novel-pattern offbeat placement. JavaScript syntax rechecked after changes; browser/device runtime still pending.
+
+- Final static checks after audio/accessibility refinements: JavaScript syntax valid, no duplicate static IDs, no autoplay attribute, and persistent stop/volume controls present. Runtime browser testing remains explicitly pending.
