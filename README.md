@@ -2,7 +2,7 @@
 
 Tinig is a beginner-oriented, responsive web learning experience for music theory and ear training. It aims to make musical literacy approachable through guided, playful, interactive learning while developing real understanding.
 
-**Status:** Preproduction — discovery and research.  
+**Status:** Preproduction — MVP validation; first R1 prototype committed.  
 **Source of truth:** This repository. Chat conversations are not authoritative project state.
 
 ## Start here
@@ -24,5 +24,6 @@ Tinig is a beginner-oriented, responsive web learning experience for music theor
 - 06_QA_REVIEW — quality plans and review evidence
 - 07_RELEASE_DELIVERY — release records
 - 08_RETROSPECTIVE — lessons learned
+- prototype/r1 — first interactive rhythm lesson proof of concept
 
-No implementation scope or technical stack has been approved yet.
+The R1 prototype is a single-file static proof of concept. No production stack or final architecture has been approved. See `prototype/r1/README.md` and `06_QA_REVIEW/R1_PROTOTYPE_TEST_PLAN.md`.
