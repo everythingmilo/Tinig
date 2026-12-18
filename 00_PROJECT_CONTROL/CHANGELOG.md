@@ -57,3 +57,5 @@
 - Added `01_RESEARCH/workstreams/competitor-validation.md` using official product/company sources for Duolingo Music, Perfect Ear, Tenuto, musictheory.net, Teoria, Simply Piano, and Yousician.
 - Corrected the unsupported whitespace assumption: Duolingo Music and Perfect Ear already combine multiple parts of Tinig's broad intended scope. Tinig's narrower sound-first, concept-by-concept beginner path is now explicitly a hypothesis to test, not a proven market gap.
 - Updated product strategy, task registry, and active handoff. Hands-on competitor workflow testing remains outstanding.
+
+- Refined R1 audio controls: persistent stop button, master volume slider (including pre-play setting), closed AudioContext recovery, mobile header wrapping, and corrected novel-pattern offbeat placement. JavaScript syntax rechecked after changes; browser/device runtime still pending.
