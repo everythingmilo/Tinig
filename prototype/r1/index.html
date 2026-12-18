@@ -85,9 +85,27 @@ function welcome(){stage=0;setScreen('<div class="eyebrow">RHYTHM · LESSON 1</d
  $("playPulse").onclick=()=>playPattern("pulse");$("playLayer").onclick=()=>playPattern("layer");$("replayHint").onclick=()=>playPattern("layer");$("toQuestion").onclick=question;
 }
 function construction(){
- stage=2;built=[];setScreen('<div class="eyebrow">STAGE 3 · BUILD A PATTERN</div><h1 class="title">Lay down the steady pulse.</h1><p class="sub">Tap each empty space to place a beat marker. Keep the spacing even.</p><div class="panel"><h2>Your four beats</h2><p>Build the regular pulse from left to right.</p><div class="beats" id="buildBeats"><button class="beat" data-i="0" aria-label="Place beat 1">＋</button><button class="beat" data-i="1" aria-label="Place beat 2">＋</button><button class="beat" data-i="2" aria-label="Place beat 3">＋</button><button class="beat" data-i="3" aria-label="Place beat 4">＋</button></div><div class="feedback" id="buildFeedback" role="status"></div><div class="actions"><button class="quiet" id="buildBack">← Back</button><button class="continue" id="buildNext" disabled>Check pattern →</button></div></div>');
+ stage=2;built=[];setScreen('<div class="eyebrow">STAGE 3 · BUILD A PATTERN</div><h1 class="title">Lay down the steady pulse.</h1><p class="sub">Tap each empty space to place a beat marker. Keep the spacing even.</p><div class="panel"><h2>Your four beats</h2><p>Build the regular pulse from left to right.</p><div class="beats" id="buildBeats"><button class="beat" data-i="0" aria-label="Place beat 1">＋</button><button class="beat" data-i="1" aria-label="Place beat 2">＋</button><button class="beat" data-i="2" aria-label="Place beat 3">＋</button><button class="beat" data-i="3" aria-label="Place beat 4">＋</button></div><div id="overlayArea"></div><div class="feedback" id="buildFeedback" role="status"></div><div class="actions"><button class="quiet" id="buildBack">← Back</button><button class="continue" id="buildNext" disabled>Continue →</button></div></div>');
  document.querySelectorAll("#buildBeats button").forEach(b=>b.onclick=()=>{const i=Number(b.dataset.i);if(built.includes(i))built=built.filter(x=>x!==i);else built.push(i);b.classList.toggle("on",built.includes(i));b.textContent=built.includes(i)?String(i+1):"＋";$("buildNext").disabled=built.length!==4;});
- $("buildBack").onclick=question;$("buildNext").onclick=()=>{ $("buildFeedback").className="feedback show";$("buildFeedback").textContent="Nice. Four evenly spaced markers make a steady pulse. Now listen for sounds that sit between some of those beats.";const b=$("buildNext");b.textContent="Try the new example →";b.onclick=capstone;};
+ $("buildBack").onclick=question;
+ $("buildNext").onclick=()=>{
+  if(!$("overlayArea").dataset.open){
+   $("overlayArea").dataset.open="yes";
+   $("buildFeedback").className="feedback show";
+   $("buildFeedback").textContent="Good. A steady beat has even spacing. Now choose which rhythm layer adds sounds between some of those beats.";
+   $("overlayArea").innerHTML='<h2 style="font-size:18px;margin:18px 0 4px">Add a rhythm layer</h2><p>Which row adds extra sounds between the steady beats?</p><div class="options"><button class="option" data-layer="steady">●　　●　　●　　●</button><button class="option" data-layer="sync">●　·　●　　●　·　●</button><button class="option" data-layer="random">● ·　　● · ·　●</button></div>';
+   document.querySelectorAll("[data-layer]").forEach(b=>b.onclick=()=>{
+    document.querySelectorAll("[data-layer]").forEach(x=>x.classList.toggle("selected",x===b));
+    const good=b.dataset.layer==="sync";
+    $("buildFeedback").textContent=good?"That's it. The extra sounds sit between some beats, while the pulse stays evenly spaced.":"Look for a row with extra sounds between the four steady beat markers. The beat itself does not move.";
+    $("buildFeedback").className="feedback show";
+    $("buildNext").textContent=good?"Try a new example →":"Try again";
+    $("buildNext").onclick=good?capstone:()=>{document.querySelectorAll("[data-layer]").forEach(x=>x.classList.remove("selected"));$("buildFeedback").textContent="Try the row with extra sounds between the steady markers.";};
+   });
+  }else{
+   $("buildFeedback").textContent="Choose the rhythm layer to continue.";
+  }
+ };
 }
 function capstone(){
  stage=3;chosen=null;setScreen('<div class="eyebrow">STAGE 4 · TRY A NEW ONE</div><h1 class="title">Can you find it in a new pattern?</h1><p class="sub">The extra sounds have changed. The steady pulse is still there.</p><div class="panel"><h2>Listen to the new example</h2><p>Listen for the evenly spaced sounds underneath.</p><button class="play secondary" id="newAudio">▶ Play new pattern</button><div class="options"><button class="option" data-final="beat">The evenly spaced pulse</button><button class="option" data-final="extra">The extra sounds between beats</button></div><div class="feedback" id="finalFeedback" role="status"></div><div class="actions"><button class="quiet" id="capBack">← Back</button><button class="continue" id="finish" disabled>Finish lesson →</button></div></div>');
