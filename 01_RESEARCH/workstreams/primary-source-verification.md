@@ -117,3 +117,19 @@
 - **FINDING / INTERPRETATION:** Wellmann and Torres Skillicorn (2023) propose retrieval practice applications in jazz pedagogy, drawing on wider retrieval research. This is a pedagogical resource, not a controlled trial of Tinig's beginner tasks.
 - **Product implication:** Include low-stakes recall, prediction, and reconstruction and assess them after a delay; distinguish these from immediate recognition.
 - **Source:** Journal of Music Teacher Education 42(2), DOI: 10.1177/87551233221146282. **Confidence:** Moderate as an instructional recommendation; direct Tinig efficacy untested.
+
+
+### PS-014 — Comprehensibility of alternative notation systems
+- **FINDING:** Cheng et al. (2024) compared ten notation systems in an online experiment (213 valid responses). For short monophonic pitch/duration excerpts, Piano Roll notation had low perceived complexity and good discriminability; position was a strong visual variable. The authors caution that longer or more complex notation could yield different results.
+- **Product implication:** Test a relative vertical pitch map as an early scaffold, not as a permanent replacement for staff notation.
+- **Source:** Music & Science, DOI: 10.1177/20592043241292952. **Confidence:** Moderate for constrained visual-comprehension tasks; low for long-term transfer.
+
+### PS-015 — Solfège system choice is pedagogically contextual
+- **FINDING:** Frey-Clark (2017) reviews pitch systems and recommends selecting a prevalent system such as movable-do or scale-degree numbers. Kendüzler and Akkaş (2025) report a small randomized pilot (N=12) on a vocal-use-based solfège model, not a comparison of solfège naming systems.
+- **Product implication:** Do not claim evidence selects a single best system for Tinig. Neutral relational language can support initial relative-pitch tasks; defer a formal system until tonal-function concepts require it.
+- **Sources:** DOI: 10.1177/8755123316689812; DOI: 10.3389/feduc.2025.1637884. **Confidence:** Moderate for contextual distinction; low for Tinig-specific system choice.
+
+### PS-016 — Graphic rhythm notation may scaffold standard notation
+- **FINDING / CURRICULUM GUIDANCE:** Ireland's Primary School Curriculum: Music guidelines describe pulse/movement and graphic or stick notation before standard note values in parts of the progression.
+- **Product implication:** Consider a beat-grid or simple graphic rhythm scaffold, then explicitly map to quarter/eighth-note symbols. This is curriculum guidance for children, not a comparative adult digital-learning trial.
+- **Source:** Primary School Curriculum: Music, Guidelines for Teachers (Ireland, 2004), approaches/methodologies section. **Confidence:** Moderate as curriculum reference; limited transfer to Tinig.
