@@ -16,7 +16,7 @@ The intended core set is Assignment A / RES-002 Duolingo Product & Learning Expe
 - No production stack has been selected. No public deployment is authorized.
 
 ## Research update completed
-Added curriculum-evidence-update.md with focused primary-source checks covering sound-before-symbol as a non-universal approach, beginner notation misconceptions, auditory/visual integration, music-specific spacing evidence, and retrieval practice in music pedagogy. Research synthesis and pedagogy ledger were updated. This is not a systematic review and does not settle the final course order.
+Added curriculum-evidence-update.md with focused primary-source checks covering sound-before-symbol as a non-universal approach, beginner notation misconceptions, auditory/visual integration, music-specific spacing evidence, retrieval practice, alternative notation comprehensibility, solfège system trade-offs, and graphic rhythm scaffolding. Research synthesis and pedagogy ledger were updated. This is not a systematic review and does not settle the final course order.
 
 ## Current priorities
 1. **PRE-014 — Curriculum architecture:** Claude independently proposes a complete, prerequisite-aware beginner curriculum. ChatGPT integrates and owns canonical documentation.
