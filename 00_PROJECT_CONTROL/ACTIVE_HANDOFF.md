@@ -29,7 +29,7 @@ This resolves the earlier false duplicate/missing-file interpretation:
 - `prototype/r1/README.md` documents how to open and smoke-test it. `06_QA_REVIEW/R1_PROTOTYPE_TEST_PLAN.md` contains the device matrix and five-person novice protocol.
 - `01_RESEARCH/workstreams/primary-source-verification.md` records a partial primary-source verification pass.
 - Initial browser audio desk research is documented in `04_TECHNICAL/BROWSER_AUDIO_FEASIBILITY.md`; real-device compatibility remains untested.
-- First rhythm lesson R1 (Find the Steady Beat) is specified in `02_PRODUCT/FIRST_RHYTHM_LESSON_SPEC.md`; prototype and learner testing remain outstanding.
+- First rhythm lesson R1 (Find the Steady Beat) is specified in `02_PRODUCT/FIRST_RHYTHM_LESSON_SPEC.md` and has a working proof of concept; browser runtime, device, and learner testing remain outstanding.
 
 ## Product baseline
 - Target learner: self-directed absolute beginner / near-beginner curious about understanding music and listening.
@@ -51,4 +51,4 @@ This resolves the earlier false duplicate/missing-file interpretation:
 - Supplied reports are research inputs, not independently verified evidence.
 - RES-001 remains missing.
 - RES-002 corrected upload differs from archived repository copy; retain both.
-- No direct learner interviews, prototype tests, or browser audio tests have been run.
+- No direct learner interviews, browser runtime tests, physical-device audio tests, or novice prototype tests have been run.
