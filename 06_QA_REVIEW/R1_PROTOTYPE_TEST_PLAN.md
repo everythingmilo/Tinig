@@ -29,8 +29,9 @@ Prototype: `prototype/r1/index.html`
 | SM-10 | Narrow viewport | No intentional horizontal overflow; controls remain usable | Visual test pending |
 | SM-11 | Keyboard navigation | Buttons reachable and focus visible | Code review: pass |
 | SM-12 | Reduced motion | No essential information depends on motion | Code review: pass |
+| SM-13 | Progress and screen change accessibility | Progress exposes a value; each new lesson stage moves focus to its heading | Code review: pass |
 
-**Validation boundary:** “Code review: pass” means inspected in source and script syntax-checked. It is not a substitute for running the page in a browser.
+**Validation boundary:** “Code review: pass” means inspected in source and script syntax-checked. Static checks currently pass: JavaScript parses, static HTML IDs are unique, global audio controls are present, and no autoplay attribute exists. This is not a substitute for running the page in a browser.
 
 ## 3. Browser/device matrix
 
