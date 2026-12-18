@@ -1,11 +1,15 @@
 # Changelog
 
+## 2026-12-18 — Focused curriculum evidence review
+- Added curriculum-evidence-update.md with primary-source checks on sound-to-symbol pedagogy, beginner notation misconceptions, integrated auditory/visual presentation, music-specific spacing evidence, and retrieval practice in music pedagogy.
+- Updated the research synthesis and learning-pedagogy ledger to reflect the evidence and limitations.
+- Updated PRE-002/PRE-013 statuses and active handoff. This is a focused evidence scan, not a systematic review; it does not determine the final course order.
+
 ## 2026-12-18 — Curriculum architecture milestone opened
 - Clarified that Tinig has an MVP curriculum outline (rhythm A1–A5, pitch B1–B5, mixed capstone) but not a fully mapped/authored course.
 - Added PRE-014 and a dedicated curriculum architecture assignment for Claude. Claude's first task is an independent proposal/review, not coding or direct edits to shared project documents.
 - Updated master context, project brief, decision log, task registry, active handoff, product strategy, MVP learning spec, research plan, roadmap, and open questions.
 - Recorded the owner's successful browser smoke-test of R1; physical-device and novice-user validation remain open.
-- Corrected historical source-archive status: corrected Assignment A and B files have since been copied to GitHub and verified; see the archive-completed entry below.
 
 ## 2026-12-18 — Corrected research intake
 - Owner supplied the intended core research set: Assignment A / RES-002 Duolingo analysis, Assignment B / RES-003 music theory pedagogy and digital curriculum, and Assignment C / RES-004 competitor analysis.
@@ -25,7 +29,7 @@
 ## 2026-12-18 — Research, product defaults, and prototype
 - Added learning-pedagogy, beginner-needs, competitor, and primary-source verification workstreams.
 - Recorded delegated defaults and explicitly marked them as provisional.
-- Built R1 "Find the Steady Beat" as a single-file HTML/CSS/JS Web Audio proof of concept. The owner reports it works well in their browser; broader device and novice validation remain pending.
+- Built R1 Find the Steady Beat as a single-file HTML/CSS/JS Web Audio proof of concept. The owner reports it works well in their browser; broader device and novice validation remain pending.
 - Added R1 README and test plan. No production stack selected and no public deployment authorized.
 
 ## 2026-12-18 — Corrected source archive completed
