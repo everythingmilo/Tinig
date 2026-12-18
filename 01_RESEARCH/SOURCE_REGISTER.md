@@ -22,5 +22,5 @@
 ## Source handling rules
 - Treat the corrected Assignment A/B/C files supplied on 2026-12-18 as the authoritative three-document research set.
 - Preserve older/supplemental versions; never silently overwrite provenance.
-- The corrected Assignment A and new Assignment B uploads are available as current-conversation source attachments. Their exact raw contents still need to be copied into the repository's `source_inputs/` directory before the repository can be considered a fully self-contained archive of the corrected set.
+- The corrected Assignment A and new Assignment B raw uploads are archived in `source_inputs/` under their original filenames. Both were fetched back from GitHub and verified against the uploaded source text and blob SHAs.
 - Claims inside supplied reports are not automatically independently verified. Retain their epistemic labels and verify material claims against primary sources before product decisions.
