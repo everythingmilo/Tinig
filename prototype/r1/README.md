@@ -27,8 +27,8 @@ Open `index.html` in a modern browser. For the most reliable Web Audio behavior,
 ## Manual smoke test
 
 1. Load the page. Confirm no sound starts automatically.
-2. Press **Play pulse** and **Play both**. Confirm each pattern is audible and distinct.
-3. Adjust the volume slider and press **Stop audio**. Confirm the level changes and scheduled sounds stop.
+2. Adjust the volume slider before playback, then press **Play pulse** and **Play both**. Confirm the chosen level is applied and the patterns are audible and distinct.
+3. Press **Stop audio** during playback. Confirm scheduled sounds stop. Change the volume while audio is active and confirm the level changes.
 4. Press **I'm ready**, choose the steady pulse, and confirm explanatory feedback appears.
 5. Select all four beat markers and continue.
 6. Select the rhythm layer with extra sounds between beats and continue.
