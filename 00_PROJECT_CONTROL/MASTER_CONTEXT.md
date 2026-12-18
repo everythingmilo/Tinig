@@ -3,7 +3,7 @@
 ## Purpose
 Create a beginner-friendly web learning experience for music theory and ear training. Make musical literacy approachable through guided, playful, interactive learning while developing actual understanding—not merely rewarding repeated tapping.
 
-## Approved direction
+## Approved owner direction
 - App/project/repository: Tinig.
 - Audience: beginners.
 - Domains: music theory + ear training.
@@ -12,30 +12,37 @@ Create a beginner-friendly web learning experience for music theory and ear trai
 - Input: touch-first, with mouse/keyboard support where appropriate.
 - Ambition: personal / portfolio-grade.
 
-## Provisional hypotheses — NOT approved
-- MVP may work without physical instrument, microphone, or MIDI, using browser audio and an on-screen keyboard.
-- Web Audio API or a library such as Tone.js may be suitable.
-- Guided spiral curriculum, targeted practice, and spaced review may be useful.
-Validate before treating as requirements.
+## Delegated decision authority
+The owner explicitly delegated routine preproduction/product decisions to the ChatGPT project orchestrator and asked to receive milestone updates rather than approve every intermediate choice. The orchestrator should make coherent, reversible decisions, record rationale and evidence, and keep the owner informed at milestone boundaries. This does not authorize external spending, public commitments, account creation, disclosure of private information, or irreversible actions. Owner may override any delegated default.
+
+## Current delegated product defaults
+- Primary learner: self-directed absolute beginner / near-beginner curious about understanding music and developing listening skills, without an instrument-learning commitment.
+- MVP scope: theory + ear training; exclude instrument-performance instruction.
+- MVP should not require a physical instrument, microphone, or MIDI. Browser-generated audio and virtual response controls are proposed; feasibility is untested.
+- Minimum learning outcome: hear, distinguish, represent, and reconstruct simple rhythmic and tonal patterns, connecting sound to basic notation/terminology.
+- Instruction: sound/pattern first, guided discrimination, retrieval/construction, transfer, and spaced review.
+- Release: single-user portfolio-grade responsive web product; no accounts or cross-device sync in MVP.
+- Initial device test matrix: iOS Safari, Android Chrome, desktop Chrome.
+- See DECISION_LOG.md for rationale and status of each default.
 
 ## Multi-agent roles
 - ChatGPT/Codex: orchestration, product framing, planning, synthesis, integration, review.
 - Claude: candidate implementation lead.
 - Gemini: candidate research lead.
 - NotebookLM: source-grounded synthesis over curated sources.
-- User: product owner and final approver.
-Verify access/capabilities per task.
+- Verify access/capabilities per task; roles are flexible.
 
 ## Operating rules
 1. This repository is the durable source of truth.
 2. Agents read only master context, agent rules, assigned task, and relevant references.
-3. Research recommendations are not decisions until owner-approved.
-4. Label FACT, FINDING, INTERPRETATION, RECOMMENDATION, ASSUMPTION, UNKNOWN, CONFLICT.
-5. Preserve source inputs unchanged; resolve versions explicitly.
-6. One accountable editor per file at a time.
-7. Every task needs ID, owner, scope, dependencies, deliverable, acceptance criteria, stop condition.
-8. Handoffs update task registry and active handoff.
-9. Never claim tests or changes not verified.
+3. Label FACT, FINDING, INTERPRETATION, RECOMMENDATION, ASSUMPTION, UNKNOWN, CONFLICT.
+4. Preserve source inputs unchanged; resolve versions explicitly.
+5. One accountable editor per file at a time.
+6. Every task needs ID, owner, scope, dependencies, deliverable, acceptance criteria, stop condition.
+7. Handoffs update task registry and active handoff.
+8. Never claim tests or changes not verified.
+9. Delegated defaults are reversible and must not be misrepresented as owner-approved selections.
+10. No spending, irreversible account actions, external commitments, or public release without explicit owner authorization.
 
 ## Next gate
-Validate evidence, resolve high-impact open questions, then approve product brief and MVP scope before implementation.
+Define a small, measurable MVP learning experience; validate learner needs and browser audio; then finalize architecture and implementation plan.
