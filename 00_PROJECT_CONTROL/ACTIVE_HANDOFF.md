@@ -1,55 +1,44 @@
 # Active Handoff
 
 **Project:** Tinig  
-**Phase:** Preproduction — MVP validation  
+**Phase:** Preproduction — curriculum architecture and MVP validation  
 **Updated:** 2026-12-18  
-**Milestone:** R1 first working prototype built; research and device validation ongoing
+**Milestone:** R1 owner smoke-test passed; curriculum architecture is the next P0 workstream
 
 ## Corrected research intake
-The project owner supplied the intended three-document set:
-- Assignment A — RES-002: Duolingo Product & Learning Experience Analysis.
-- Assignment B — RES-003: Music Theory Pedagogy & Interactive Digital Lesson Design.
-- Assignment C — RES-004: Competitor Analysis.
+The intended core set is Assignment A / RES-002 Duolingo Product & Learning Experience Analysis, Assignment B / RES-003 Music Theory Pedagogy & Interactive Digital Lesson Design, and Assignment C / RES-004 Competitor Analysis. The corrected A/B source files are archived and hash-verified in the repository. The earlier RES-002 version is retained as an archive; the expanded Duolingo report without an ID is supplemental. RES-001 remains missing and is non-blocking.
 
-This resolves the earlier false duplicate/missing-file interpretation:
-- RES-003 is now supplied and is no longer missing.
-- The older expanded `duolingo_product_analysis.md` file has no declared document ID and is supplemental, not a second RES-002.
-- The earlier Assignment A source-input copy is retained as an archived version; the corrected Assignment A upload is authoritative for ongoing work.
-- The corrected Assignment C is byte-identical to the existing repository source input.
-- RES-001 remains missing.
+## Current repository and product state
+- Product strategy and MVP learning specification are delegated working defaults, not validated learning-efficacy claims.
+- Curriculum currently exists as an MVP outline, not a complete course: rhythm A1–A5, pitch/tonal B1–B5, and a mixed capstone are mapped at topic/outcome level.
+- R1, “Find the Steady Beat,” has a detailed lesson specification and a working HTML/CSS/JS proof of concept using Web Audio API.
+- The owner reports the R1 HTML prototype works well in their browser. This is recorded as an owner smoke test only; it does not establish cross-device compatibility or beginner learning outcomes.
+- No production stack has been selected.
+- Formal tests on physical iOS Safari, Android Chrome, desktop Chrome, and with novice learners remain outstanding.
+- Competitor review corrects the unsupported assumption that no existing product combines gamified music learning, theory, and ear training. Tinig's narrower positioning remains a hypothesis.
 
-## Current repository state
-- GitHub repository: everythingmilo/Tinig, default branch main.
-- Source register updated to reflect the corrected core set and version handling.
-- Added a review of RES-003 and its implications for the MVP.
-- The exact corrected Assignment A and Assignment B raw files have now been copied into repository `source_inputs/` and fetched back from GitHub. Both contents match the uploaded source text and their blob SHAs match the supplied upload hashes.
-- Product strategy and MVP learning specification remain working defaults, not final claims of validated learning efficacy.
-- No production stack selected. A single-file static HTML/CSS/JS proof of concept exists at `prototype/r1/index.html`; it is not a production architecture.
-- The R1 prototype uses native Web Audio API from explicit play actions, with generated pulse and rhythm examples, recognition, beat-marker and rhythm-layer construction, feedback, a transfer check, persistent stop/volume controls, and basic progress/focus accessibility support. Script syntax was checked; browser runtime and device compatibility remain untested.
-- `prototype/r1/README.md` documents how to open and smoke-test it. `06_QA_REVIEW/R1_PROTOTYPE_TEST_PLAN.md` contains the device matrix and five-person novice protocol.
-- `01_RESEARCH/workstreams/primary-source-verification.md` records a partial primary-source verification pass.
-- `01_RESEARCH/workstreams/competitor-validation.md` records an official-source competitor review. It corrects the unsupported assumption that no existing product combines gamified music learning, theory, and ear training; Duolingo Music and Perfect Ear both overlap substantially.
-- Initial browser audio desk research is documented in `04_TECHNICAL/BROWSER_AUDIO_FEASIBILITY.md`; real-device compatibility remains untested.
-- First rhythm lesson R1 (Find the Steady Beat) is specified in `02_PRODUCT/FIRST_RHYTHM_LESSON_SPEC.md` and has a working proof of concept; browser runtime, device, and learner testing remain outstanding.
+## Curriculum baseline
+- Rhythm: beat vs. rhythm; long/short duration; subdivision; simple rhythm notation; transfer.
+- Pitch: high/low; melodic direction; step/leap; visual pitch representation; transfer.
+- Capstone: combine simple rhythm and tonal contour.
+- Lesson logic: aural anchor → contrast → guided recognition → recall/construction → contextual capstone, with retrieval and spaced review.
+- This is a provisional outline. The complete course map, prerequisites, detailed lesson objectives, exercise banks, mastery rules, review schedule, and long-term progression remain to be designed.
 
-## Product baseline
-- Target learner: self-directed absolute beginner / near-beginner curious about understanding music and listening.
-- Scope: music theory + ear training; no instrument-performance instruction in MVP.
-- Input: no physical instrument, microphone, or MIDI required; browser audio feasibility remains untested.
-- Learning outcome: hear, distinguish, represent, and reconstruct simple rhythmic and tonal patterns, connecting sound to basic notation/terminology.
-- Instruction: aural anchor → contrast → guided response → recall/construction → contextual transfer; spaced review across lessons.
-- MVP curriculum remains intentionally narrower than RES-003's six-stage long-term curriculum.
-- Release: single-user portfolio-grade responsive web product; no accounts or cross-device sync in MVP.
+## Current priorities
+1. **PRE-014 — Curriculum architecture (P0):** define the coherent beginner journey, prerequisites, lesson-level outcomes, exercise/assessment patterns, mastery rules, review model, and MVP vs. long-term boundary.
+2. **PRE-009/PRE-011 — R1 validation:** complete target-device checks and five-person novice usability/comprehension sessions.
+3. Continue priority source verification and hands-on competitor workflow review.
+4. After curriculum and interaction requirements stabilize, complete design/technical architecture and assign Claude primary implementation work.
 
-## Next
-1. Run the R1 prototype in a browser and resolve any runtime or interaction bugs.
-2. Test audio and responsive behavior on physical iOS Safari, Android Chrome, and desktop Chrome; record versions and outcomes.
-3. Conduct five-person novice usability sessions using `06_QA_REVIEW/R1_PROTOTYPE_TEST_PLAN.md` and revise the lesson from observed breakdowns.
-4. Continue primary-source verification of priority RES-002/003/004 claims and hands-on competitor workflow review; RES-001 remains a non-blocking dependency gap.
-5. Finalize production architecture and stack only after audio and interaction feasibility are demonstrated.
+## Multi-agent workflow
+- ChatGPT is accountable for integrating the curriculum and maintaining source-of-truth documentation.
+- Claude's immediate assignment is a bounded, independent curriculum-architecture proposal/review (PRE-014), not implementation or code changes.
+- Claude should return a standalone Markdown proposal for review; do not directly edit shared project documents during this task.
+- After PRE-014 and design/technical gates, Claude can take bounded implementation tasks with explicit acceptance criteria.
 
-## Risks / limitations
+## Risks and limitations
 - Supplied reports are research inputs, not independently verified evidence.
-- RES-001 remains missing.
-- RES-002 corrected upload differs from archived repository copy; retain both.
-- No direct learner interviews, browser runtime tests, physical-device audio tests, or novice prototype tests have been run.
+- No direct learner interviews or formal novice testing have been run.
+- Owner browser smoke-test is not equivalent to device compatibility testing.
+- Learning efficacy is unknown.
+- No production stack or public deployment is approved.
