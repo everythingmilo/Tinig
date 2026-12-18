@@ -28,6 +28,7 @@ This resolves the earlier false duplicate/missing-file interpretation:
 - The R1 prototype uses native Web Audio API from explicit play actions, with generated pulse and rhythm examples, recognition, construction, feedback, and a transfer check. Script syntax was checked; browser runtime and device compatibility remain untested.
 - `prototype/r1/README.md` documents how to open and smoke-test it. `06_QA_REVIEW/R1_PROTOTYPE_TEST_PLAN.md` contains the device matrix and five-person novice protocol.
 - `01_RESEARCH/workstreams/primary-source-verification.md` records a partial primary-source verification pass.
+- `01_RESEARCH/workstreams/competitor-validation.md` records an official-source competitor review. It corrects the unsupported assumption that no existing product combines gamified music learning, theory, and ear training; Duolingo Music and Perfect Ear both overlap substantially.
 - Initial browser audio desk research is documented in `04_TECHNICAL/BROWSER_AUDIO_FEASIBILITY.md`; real-device compatibility remains untested.
 - First rhythm lesson R1 (Find the Steady Beat) is specified in `02_PRODUCT/FIRST_RHYTHM_LESSON_SPEC.md` and has a working proof of concept; browser runtime, device, and learner testing remain outstanding.
 
@@ -44,7 +45,7 @@ This resolves the earlier false duplicate/missing-file interpretation:
 1. Run the R1 prototype in a browser and resolve any runtime or interaction bugs.
 2. Test audio and responsive behavior on physical iOS Safari, Android Chrome, and desktop Chrome; record versions and outcomes.
 3. Conduct five-person novice usability sessions using `06_QA_REVIEW/R1_PROTOTYPE_TEST_PLAN.md` and revise the lesson from observed breakdowns.
-4. Continue primary-source verification of priority RES-002/003/004 claims; RES-001 remains a non-blocking dependency gap.
+4. Continue primary-source verification of priority RES-002/003/004 claims and hands-on competitor workflow review; RES-001 remains a non-blocking dependency gap.
 5. Finalize production architecture and stack only after audio and interaction feasibility are demonstrated.
 
 ## Risks / limitations
