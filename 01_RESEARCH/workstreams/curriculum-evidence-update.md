@@ -67,3 +67,34 @@
 
 ## Limitations
 This update is a focused evidence scan, not a systematic review. It does not establish learning efficacy for Tinig, does not resolve the exact curriculum order, and does not replace novice testing. Where source abstracts or summaries were accessible but full texts were not, claims are limited to the accessible description.
+
+
+## Additional evidence: pitch representation and solfège choices
+
+### CE-07 — Alternative notation systems can be more comprehensible for constrained beginner tasks
+- **Label:** FINDING
+- Cheng, Milne, Dean, Hanham, and MacRitchie (2024) compared ten notation systems with 213 valid responses in an online experiment. For short monophonic excerpts focused on pitch and duration, Piano Roll notation was rated least complex and showed strong discriminability; position was the visual variable most associated with discriminability and iconicity. The authors caution that the task was constrained and that results may differ for longer/more complex music.
+- **Implication:** A vertical pitch map or piano-roll-like representation is a plausible early scaffold for relative pitch contour, because vertical position can directly represent pitch height. Treat it as a temporary/limited representation, not a replacement for staff notation or a proven optimal teaching sequence. Avoid color as the sole cue.
+- **Confidence:** Moderate for the tested short-excerpt visual-comprehension tasks; low for long-term learning transfer or the exact Tinig progression.
+- **Source:** Cheng, S. et al. (2024), “Exploring the Comprehensibility of Ten Different Musical Notation Systems and Underlying Factors,” Music & Science, DOI: 10.1177/20592043241292952.
+
+### CE-08 — Solfège systems encode different goals; evidence does not mandate one universal choice
+- **Label:** FINDING / INTERPRETATION
+- Frey-Clark's 2017 literature review discusses pitch syllable systems and Curwen hand signs, and recommends educators choose a prevalent system such as movable-do or scale-degree numbers. A 2025 pilot randomized 12 adult beginner-level solfège students into two groups and reported a moderate post-test advantage for a vocal-use-based teaching model over traditional materials; however, it tests a specific vocal technique intervention, not movable-do versus fixed-do versus numbers.
+- **Implication:** Do not infer from this evidence that Tinig must use a particular solfège system. For a non-vocal, instrument-free MVP, neutral relational language (higher/lower, same, up/down, step/leap) is a low-assumption entry point. If named tonal relationships are needed later, choose one consistent system (movable-do or scale-degree numbers) and explain its scope; leave absolute letter names for pitch identity/notation mapping rather than treating them as relative-function labels.
+- **Confidence:** Moderate that these systems have distinct pedagogical rationales; low for choosing a best system for Tinig's learner segment.
+- **Sources:** Frey-Clark (2017), “Pitch Systems and Curwen Hand Signs: A Review of Literature,” Update: Applications of Research in Music Education, 36(1), DOI: 10.1177/8755123316689812. Kendüzler & Akkaş (2025), “Development and testing of a new pedagogical model in beginner-level solfège education,” Frontiers in Education, DOI: 10.3389/feduc.2025.1637884. The latter's N=12 pilot and vocal-performance focus sharply limit generalization.
+
+### CE-09 — Early rhythm representation can be separated from standard note-value vocabulary
+- **Label:** FINDING / CURRICULUM GUIDANCE
+- The Irish Primary School Music Curriculum guidelines describe a progression from pulse/movement and simple graphic or stick notation toward standard note values, and discuss rhythm syllables as an aid to chanting durations. This is authoritative curriculum guidance, not a comparative experiment and is written for children in a school context.
+- **Implication:** Tinig may use a simple, consistent beat-grid/graphic representation before conventional note symbols, then explicitly map to quarter/eighth-note notation. Avoid teaching note-name labels before learners can hear and construct the durations.
+- **Confidence:** Moderate as a practical curriculum reference; limited for adult/teen independent digital learning.
+- **Source:** Ireland, Primary School Curriculum: Music, Guidelines for Teachers (2004), section on approaches/methodologies, rhythm notation.
+
+### Updated provisional design implications (not final decisions)
+- A relative vertical pitch map is a credible scaffold to test before standard staff notation for contour and relative movement.
+- Keep pitch position visually explicit; color may supplement but never carry the meaning alone.
+- Start pitch discrimination with neutral relational language; defer a formal solfège system until the curriculum requires named tonal functions.
+- Consider a beat grid / simple graphic rhythm representation before standard note values, then map heard patterns to notation explicitly.
+- Do not treat the 2025 solfège pilot as evidence that its particular vocal method belongs in Tinig; the app MVP does not assess singing.
