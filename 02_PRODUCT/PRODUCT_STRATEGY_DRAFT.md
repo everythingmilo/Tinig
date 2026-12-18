@@ -51,6 +51,12 @@ Provide enough explicit guidance for a novice to understand the task, but let le
 
 The approach is informed by RS-01 but remains a design hypothesis to validate with novice learners.
 
+## Competitive context and positioning hypothesis
+
+The first official-source competitor review shows that Duolingo Music and Perfect Ear already combine several elements in Tinig's broad intended scope. Duolingo Music advertises beginner music literacy, rhythm, pitch, meter, intervals, listening, an on-screen keyboard, and song practice without requiring an owned instrument. Perfect Ear advertises guided courses spanning ear training, rhythm, theory, sight reading, singing, and custom drills. Tenuto, musictheory.net, and Teoria provide substantial theory and ear-training exercise libraries.
+
+Therefore, Tinig must not claim to be the first or only product combining theory and ear training, gamified learning, or instrument-free access. A narrower **positioning hypothesis** to test is: Tinig helps absolute beginners understand what they hear by teaching one musical idea at a time through sound-first contrasts, progressively introduced visual representations, construction, and transfer in a coherent responsive web learning path. This is not a proven market gap. See `01_RESEARCH/workstreams/competitor-validation.md`.
+
 ## Product experience principles
 - Guided, not overwhelming: always make the next useful action clear.
 - Playful, not childish: original Tinig identity; Duolingo is a progression reference only.
@@ -71,4 +77,4 @@ A first-time novice should be able to complete the initial learning path without
 - The first release's learning efficacy is unknown until tested.
 
 ## Next step
-Define a deliberately small curriculum slice and measurable learning checks; validate browser audio assumptions before architecture/build.
+Validate the R1 first-lesson prototype on real browsers/devices and with novice learners. Continue primary-source and competitor workflow verification before finalizing positioning, architecture, or the production stack.
