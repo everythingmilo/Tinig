@@ -15,6 +15,8 @@ Prototype: `prototype/r1/index.html`
 |---|---|---|---|
 | SM-01 | Load page | No sound plays automatically | Code review: pass |
 | SM-02 | Press Play pulse | Four evenly spaced tones play | Pending runtime test |
+| SM-02a | Adjust volume slider | Master output level changes without restarting lesson | Code review: pass |
+| SM-02b | Press Stop audio during playback | Scheduled tones stop | Code review: pass |
 | SM-03 | Press Play both | Same pulse plus additional sounds | Pending runtime test |
 | SM-04 | Answer recognition correctly | Explanatory feedback appears; Continue enables | Code review: pass |
 | SM-05 | Answer recognition incorrectly | Helpful retry feedback appears; Continue stays disabled | Code review: pass |
