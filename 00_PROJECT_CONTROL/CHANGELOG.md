@@ -36,3 +36,9 @@
 - Archived the corrected Assignment A (RES-002) and Assignment B (RES-003) raw uploads under `01_RESEARCH/source_inputs/` using their original filenames.
 - Fetched both files back from GitHub and verified exact text equality and matching Git blob SHAs against the uploaded sources.
 - Marked PRE-010 complete and advanced the active handoff to evidence verification, browser-audio feasibility, and first-lesson prototyping.
+
+
+## 2026-12-18 — Audio research and first lesson definition
+- Added `04_TECHNICAL/BROWSER_AUDIO_FEASIBILITY.md` with official browser autoplay/audio guidance, a provisional native Web Audio recommendation, and a physical-device test checklist. Desk research is not represented as device validation.
+- Added `02_PRODUCT/FIRST_RHYTHM_LESSON_SPEC.md` for R1 — Find the Steady Beat, scoped to beat vs. rhythm and organized around RES-003's five instructional phases.
+- Updated PRE-006 and PRE-009 to reflect desk-research/spec completion while preserving the outstanding implementation and learner-testing gates; added PRE-011 and PRE-012 for the audio spike and lesson prototype.
