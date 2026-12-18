@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-18 — Additional pitch/notation evidence review
+- Added evidence on the comprehensibility of alternative notation systems, pitch-system/solfège trade-offs, and graphic rhythm notation guidance.
+- Recorded a provisional research-backed direction to test a relative vertical pitch map and neutral relational language before committing to a formal solfège system. These are hypotheses, not final curriculum decisions.
+
 ## 2026-12-18 — Focused curriculum evidence review
 - Added curriculum-evidence-update.md with primary-source checks on sound-to-symbol pedagogy, beginner notation misconceptions, integrated auditory/visual presentation, music-specific spacing evidence, and retrieval practice in music pedagogy.
 - Updated the research synthesis and learning-pedagogy ledger to reflect the evidence and limitations.
