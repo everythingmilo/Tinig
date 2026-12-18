@@ -1,30 +1,43 @@
 # Initial Research Synthesis
 
-**Status:** Preliminary synthesis of supplied reports only; not an approved product recommendation.
+**Status:** Preliminary synthesis of supplied reports and partial independent source checks. Not a validated product recommendation.
 
 ## Market pattern
-**FINDING (supplied competitor report):** The analyzed products cluster into habit-first casual learning (Duolingo Music), instrument-first play-along (Simply Piano, Yousician), and reference/drill-first tools (Tenuto, musictheory.net, Teoria). The report argues no single product bridges habit-forming microlearning, auditory/construction feedback, and deep theory literacy. This positioning hypothesis does not prove user demand.
+**FINDING (corrected competitor review):** Duolingo Music and Perfect Ear already combine multiple elements of Tinig's broad intended scope. Tenuto, musictheory.net, and Teoria offer theory/ear-training exercises; Simply Piano and Yousician are more instrument-led. Tinig must not claim to be the first or only theory + ear-training product, or the only instrument-free music-learning app.
+
+**INTERPRETATION:** Tinig's narrower sound-first, concept-by-concept beginner path and its progression from listening to representation, construction, and transfer may be a useful positioning hypothesis. It is not a proven market gap or evidence of demand.
 
 ## Duolingo patterns worth investigating
-**FINDING (supplied Duolingo reports):** Guided paths, small units, interleaved review, contextual-first exposure, scaffolded recognition-to-production, and concise just-in-time explanations are emphasized.
+**FINDING (supplied Duolingo reports):** Guided paths, small units, interspersed concepts, contextual-first exposure, scaffolded recognition-to-production, and concise just-in-time explanations are emphasized.
 
-**INTERPRETATION:** Tinig could test a loop moving from sound/context to recognition, discrimination, construction/recall, explicit naming, and transfer. This is a hypothesis requiring pedagogy validation and learner testing.
+**INTERPRETATION:** Tinig can borrow the general principles of reducing “what next?” decisions, embedding review, and scaffolding production. Duolingo's own product descriptions are not independent evidence of music-learning efficacy.
 
-## Potential opportunity
-**RECOMMENDATION (non-binding):** Explore guided beginner progression with deeper ear/theory work and optional targeted practice. Potential differentiators to test: explanatory error feedback, auditory A/B comparison, theory depth without physical instrument input, responsive web access.
+## Pedagogy evidence — current synthesis
+1. **Sound-to-symbol connection:** Music-pedagogy literature supports meaningful aural experience and connecting notation to sounds learners can understand. This is a defensible design principle, not proof that notation should always be delayed or that one sequence is universally best.
+2. **Notation misconceptions:** Musically untrained participants have demonstrated non-intuitive interpretations of standard notation symbols. Tinig should teach symbol meanings explicitly and test understanding, rather than assuming notation is visually self-explanatory.
+3. **Representation design:** Music-instruction experiments suggest that spatially integrating related visual text/notation and coordinating auditory with visual information can reduce split-attention problems in studied contexts. This does not mean showing every representation simultaneously.
+4. **Spaced practice:** A direct melody-learning study found better delayed recall for spaced versus massed learning in its studied music-student sample. Exact intervals and generalization to beginner app-based ear training remain unknown.
+5. **Retrieval:** Retrieval practice has broad learning-science support and music-pedagogy proposals, but optimal formats and effects for Tinig's beginner rhythm/pitch tasks require testing.
+6. **Curriculum sequencing:** Reviewed sources do not establish a universally correct rhythm-first, pitch-first, or parallel sequence for Tinig's audience. Treat sequence as a design hypothesis and validate it.
 
-## Risks
-- Gamification may reward repetition instead of mastery.
-- Implicit learning without concise explicit scaffolding may frustrate or impede generalization.
-- Rigid linear paths may constrain learners with prior knowledge.
-- Audio/touch latency can make exercises feel unfair.
-- Do not claim retention, learning gains, or competitor superiority without evidence.
+## Product implications (recommendations, not validated findings)
+- Teach one meaningful listening distinction at a time.
+- Start with aural examples and contrastive listening.
+- Connect the heard pattern to a visual representation deliberately; introduce notation explicitly rather than assuming intuitive decoding.
+- Move from recognition toward discrimination, construction, delayed recall, and transfer.
+- Revisit material across sessions; do not hard-code a supposedly optimal interval without evidence.
+- Keep rhythm and pitch sequencing open for curriculum architecture review.
+- Use guided progression, calm retries, explanatory feedback, and mastery evidence rather than punitive gamification.
+
+## Current curriculum status
+The MVP outline currently covers rhythm (beat/rhythm, duration, subdivision, simple notation, transfer), pitch/tonal patterns (high/low, contour, step/leap, visual representation, transfer), and a mixed capstone. R1 “Find the Steady Beat” is specified and prototyped. This is not yet a complete course map. PRE-014 is tasked with defining prerequisites, lesson objectives, exercise patterns, mastery/review, representation decisions, and MVP/long-term boundaries.
 
 ## Limitations
-- Competitor report says no live device testing; private retention metrics are unavailable.
-- Two Duolingo analyses share RES-002 and the same target path; provenance unresolved.
-- RES-001 and RES-003 are missing.
-- Pricing/features are time-sensitive.
-- Source reports include secondary claims and recommendations requiring primary-source verification.
+- Supplied reports are research inputs, not independently verified evidence.
+- The primary-source audit is partial, not systematic.
+- Several learning-science findings come from adjacent domains or specific populations/tasks.
+- No direct beginner interviews or formal novice learning tests have been run.
+- No learning efficacy claims are justified.
+- No product differentiation claim is validated by demand research.
 
-This synthesis does not approve MVP scope, lesson duration, curriculum, audio architecture, gamification, account model, or hardware assumptions.
+See primary-source-verification.md, pedagogy-curriculum-review.md, and curriculum-evidence-update.md for traceable details.
