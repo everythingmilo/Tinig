@@ -42,3 +42,12 @@
 - Added `04_TECHNICAL/BROWSER_AUDIO_FEASIBILITY.md` with official browser autoplay/audio guidance, a provisional native Web Audio recommendation, and a physical-device test checklist. Desk research is not represented as device validation.
 - Added `02_PRODUCT/FIRST_RHYTHM_LESSON_SPEC.md` for R1 — Find the Steady Beat, scoped to beat vs. rhythm and organized around RES-003's five instructional phases.
 - Updated PRE-006 and PRE-009 to reflect desk-research/spec completion while preserving the outstanding implementation and learner-testing gates; added PRE-011 and PRE-012 for the audio spike and lesson prototype.
+
+
+## 2026-12-18 — R1 prototype and initial primary-source verification
+- Built `prototype/r1/index.html`: responsive, single-file R1 lesson with generated Web Audio pulse/rhythm examples, recognition, beat-marker construction, rhythm-layer selection, feedback, and novel transfer item.
+- Fixed and syntax-checked the prototype JavaScript. This is source-level validation only; it has not yet been run in target browsers or on physical devices.
+- Added `prototype/r1/README.md` with usage, smoke-test steps, and limitations.
+- Added `06_QA_REVIEW/R1_PROTOTYPE_TEST_PLAN.md` with smoke tests, device matrix, and five-person novice protocol.
+- Added `01_RESEARCH/workstreams/primary-source-verification.md` with a partial check of MDN Web Audio guidance, Duolingo's 2022 path description, and GIML's audiation definition. Full source audit remains open.
+- Updated task statuses and active handoff. Production stack remains unselected; the prototype is not a public release or production implementation.
