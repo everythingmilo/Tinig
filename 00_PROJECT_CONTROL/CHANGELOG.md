@@ -51,3 +51,9 @@
 - Added `06_QA_REVIEW/R1_PROTOTYPE_TEST_PLAN.md` with smoke tests, device matrix, and five-person novice protocol.
 - Added `01_RESEARCH/workstreams/primary-source-verification.md` with a partial check of MDN Web Audio guidance, Duolingo's 2022 path description, and GIML's audiation definition. Full source audit remains open.
 - Updated task statuses and active handoff. Production stack remains unselected; the prototype is not a public release or production implementation.
+
+
+## 2026-12-18 — Competitor positioning correction
+- Added `01_RESEARCH/workstreams/competitor-validation.md` using official product/company sources for Duolingo Music, Perfect Ear, Tenuto, musictheory.net, Teoria, Simply Piano, and Yousician.
+- Corrected the unsupported whitespace assumption: Duolingo Music and Perfect Ear already combine multiple parts of Tinig's broad intended scope. Tinig's narrower sound-first, concept-by-concept beginner path is now explicitly a hypothesis to test, not a proven market gap.
+- Updated product strategy, task registry, and active handoff. Hands-on competitor workflow testing remains outstanding.
