@@ -96,3 +96,8 @@ Example: play two short rhythmic patterns; learner identifies which differs; lea
 - Identify reliable, beginner-friendly outcome measures for rhythm and tonal discrimination, pattern recall, notation mapping, and transfer.
 - Investigate solfege and pitch naming choices across musical cultures and learner goals.
 - Conduct moderated usability/learning tests with true beginners before asserting efficacy.
+
+
+## Focused primary-source addendum (2026-12-18)
+
+See curriculum-evidence-update.md for a traceable review of sound-to-symbol pedagogy, notation misconceptions among musically untrained learners, auditory/visual integration, direct music-specific spacing evidence, and retrieval practice in music pedagogy. These sources support cautious design principles, not a universal rhythm-first/pitch-first order or a validated Tinig curriculum. Notation is not self-explanatory to beginners; introduce its conventions explicitly and connect it to audible patterns. Spaced review is promising, but exact intervals and transfer to app-based ear-training tasks remain open.
