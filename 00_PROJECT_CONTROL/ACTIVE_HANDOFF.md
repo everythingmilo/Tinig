@@ -3,7 +3,7 @@
 **Project:** Tinig  
 **Phase:** Preproduction — MVP validation  
 **Updated:** 2026-12-18  
-**Milestone:** Corrected research intake reconciled
+**Milestone:** Corrected source archive complete; first lesson and audio feasibility specified
 
 ## Corrected research intake
 The project owner supplied the intended three-document set:
@@ -25,6 +25,8 @@ This resolves the earlier false duplicate/missing-file interpretation:
 - The exact corrected Assignment A and Assignment B raw files have now been copied into repository `source_inputs/` and fetched back from GitHub. Both contents match the uploaded source text and their blob SHAs match the supplied upload hashes.
 - Product strategy and MVP learning specification remain working defaults, not final claims of validated learning efficacy.
 - No stack selected; no implementation started.
+- Initial browser audio desk research is documented in `04_TECHNICAL/BROWSER_AUDIO_FEASIBILITY.md`; real-device compatibility remains untested.
+- First rhythm lesson R1 (Find the Steady Beat) is specified in `02_PRODUCT/FIRST_RHYTHM_LESSON_SPEC.md`; prototype and learner testing remain outstanding.
 
 ## Product baseline
 - Target learner: self-directed absolute beginner / near-beginner curious about understanding music and listening.
@@ -36,10 +38,11 @@ This resolves the earlier false duplicate/missing-file interpretation:
 - Release: single-user portfolio-grade responsive web product; no accounts or cross-device sync in MVP.
 
 ## Next
-1. Verify material claims and citations in RES-002, RES-003, and RES-004 against primary sources; RES-001 remains a non-blocking dependency gap.
-2. Refine the MVP lesson template against RES-003's five-stage loop while progressively revealing representations to avoid overload.
-3. Research browser audio constraints and build a minimal audio-feasibility spike for the target browser matrix.
-4. Specify and prototype the first complete rhythm lesson, then test with novice learners.
+1. Continue primary-source verification for material RES-002/003/004 claims; RES-001 remains a non-blocking dependency gap.
+2. Build the browser audio spike and test on physical iOS Safari, Android Chrome, and desktop Chrome.
+3. Implement the R1 lesson spec as a responsive prototype with progressive representations, audio feedback, construction, and transfer.
+4. Run formative tests with five true beginners and revise from observed breakdowns.
+5. Finalize architecture and stack only after audio and interaction feasibility are demonstrated.
 
 ## Risks / limitations
 - Supplied reports are research inputs, not independently verified evidence.
