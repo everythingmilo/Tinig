@@ -11,4 +11,4 @@
 | PRE-007 | Retrieve missing research input RES-001 | Project owner / ChatGPT | Blocked on availability | P1 | Original source file | Locate exact RES-001 file or record unavailable; do not reconstruct as if original |
 | PRE-008 | Define measurable MVP learning checks and prototype test plan | ChatGPT/PM | Complete | P0 | PRE-005 | MVP learning spec includes recognition, discrimination, construction, recall, transfer and formative usability thresholds |
 | PRE-009 | Validate first lesson and core loop with novice prototype | ChatGPT/PM + owner/research participants | Not started | P0 | PRE-008, PRE-006 | Tested prototype, observations, revisions, and evidence-backed go/no-go |
-| PRE-010 | Archive corrected Assignment A and B raw source files in GitHub | ChatGPT/PM | In progress | P1 | Current-turn uploads | Exact raw files copied to source_inputs/ and verified against upload hashes |
+| PRE-010 | Archive corrected Assignment A and B raw source files in GitHub | ChatGPT/PM | Complete | P1 | Current-turn uploads | Exact raw files copied to source_inputs/ and verified against upload blob hashes |
