@@ -56,3 +56,31 @@
 2. Verify pedagogical and cognitive-science claims in RES-003 against original papers or authoritative framework sources.
 3. Validate competitor feature claims using official product documentation and current hands-on checks where possible.
 4. Keep all product implications labeled as interpretations or recommendations until learner tests support them.
+
+### PS-005 — Half-Life Regression (HLR) and spaced repetition
+
+- **FACT:** Settles and Meeder (ACL 2016) introduce Half-Life Regression for predicting recall of language-learning items using Duolingo learner data. The paper reports improved recall prediction versus baselines and a 12% improvement in daily learner engagement in an operational study.
+- **INTERPRETATION:** This supports the feasibility of data-informed spaced practice in a language-learning product. It does not validate applying the same model or feature-level half-life tracking to music concepts.
+- **Product implication:** Tinig should begin with a simple, transparent review schedule or rule-based due-review mechanism only after the lesson sequence is validated. Do not implement HLR or claim optimized review timing in the MVP.
+- **Source:** Settles, B. & Meeder, B. (2016), “A Trainable Spaced Repetition Model for Language Learning,” Proceedings of ACL, https://aclanthology.org/P16-1174/ (accessed 2026-12-18).
+- **Confidence:** High for the paper's reported language-learning model and results.
+- **Limit:** Domain is second-language vocabulary/learning, not music theory or ear training. Engagement is not equivalent to demonstrated music learning efficacy.
+
+### PS-006 — Retrieval practice / testing effect
+
+- **FACT:** Roediger and Karpicke (2006) found that retrieval testing improved delayed retention of prose passages relative to repeated study in their experiments; repeated study performed better on the immediate 5-minute test.
+- **INTERPRETATION:** This supports including recall tasks rather than relying exclusively on re-exposure or recognition. It does not establish the optimal number, format, or timing of retrieval prompts for music learning.
+- **Product implication:** Preserve the recall/construction and novel-transfer checks in R1, but validate their difficulty and usefulness with novice learners.
+- **Source:** Roediger, H. L. & Karpicke, J. D. (2006), “Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention,” Psychological Science 17(3), 249–255, https://pubmed.ncbi.nlm.nih.gov/16507066/ (accessed 2026-12-18).
+- **Confidence:** High for the reported experiments.
+- **Limit:** The tested material was prose passages, not musical listening or rhythm concepts.
+
+### PS-007 — Spacing and interleaving
+
+- **FACT:** Rohrer and Taylor (2007) report that spaced and mixed practice improved delayed mathematics problem-solving performance relative to massed and blocked practice in their experiments.
+- **INTERPRETATION:** This is useful adjacent-domain evidence for revisiting concepts over time and eventually mixing related concepts to strengthen discrimination.
+- **Product implication:** Consider interleaving beat/rhythm concepts only after each has been introduced clearly; do not introduce confusing mixed practice before learners understand the categories.
+- **Source:** Rohrer, D. & Taylor, K. (2007), “The Shuffling of Mathematics Problems Improves Learning,” Instructional Science 35, 481–498, https://doi.org/10.1007/s11251-007-9015-8 (accessed 2026-12-18).
+- **Confidence:** High for the reported mathematics experiments.
+- **Limit:** Transfer from mathematics problem-solving to music learning is an inference, not direct evidence.
+
