@@ -22,7 +22,7 @@ This resolves the earlier false duplicate/missing-file interpretation:
 - GitHub repository: everythingmilo/Tinig, default branch main.
 - Source register updated to reflect the corrected core set and version handling.
 - Added a review of RES-003 and its implications for the MVP.
-- The exact corrected Assignment A and Assignment B raw files still need to be copied into repository source_inputs/ to make the archive fully self-contained; do not claim this copy is complete yet.
+- The exact corrected Assignment A and Assignment B raw files have now been copied into repository `source_inputs/` and fetched back from GitHub. Both contents match the uploaded source text and their blob SHAs match the supplied upload hashes.
 - Product strategy and MVP learning specification remain working defaults, not final claims of validated learning efficacy.
 - No stack selected; no implementation started.
 
@@ -36,11 +36,10 @@ This resolves the earlier false duplicate/missing-file interpretation:
 - Release: single-user portfolio-grade responsive web product; no accounts or cross-device sync in MVP.
 
 ## Next
-1. Copy corrected Assignment A and B source files into repository source_inputs/ as exact raw files.
-2. Verify RES-002, RES-003, RES-004 material claims and cited sources; RES-001 remains a dependency gap.
-3. Refine MVP lesson template against the five-stage loop in RES-003 without importing the full six-stage curriculum into MVP.
-4. Validate current competitor workflows and browser audio feasibility.
-5. Prototype the first complete rhythm lesson and test with novice learners.
+1. Verify material claims and citations in RES-002, RES-003, and RES-004 against primary sources; RES-001 remains a non-blocking dependency gap.
+2. Refine the MVP lesson template against RES-003's five-stage loop while progressively revealing representations to avoid overload.
+3. Research browser audio constraints and build a minimal audio-feasibility spike for the target browser matrix.
+4. Specify and prototype the first complete rhythm lesson, then test with novice learners.
 
 ## Risks / limitations
 - Supplied reports are research inputs, not independently verified evidence.
