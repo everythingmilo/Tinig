@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-18 — Corrected research intake
+- Owner supplied the intended core research set: Assignment A / RES-002 Duolingo analysis, Assignment B / RES-003 music theory pedagogy and digital curriculum, and Assignment C / RES-004 competitor analysis.
+- Corrected source register and active handoff.
+- RES-003 is no longer missing; added a review of its five-stage micro-lesson loop, six-stage curriculum, cognitive-load guidance, representation mapping, and open solfege/letter-name choice.
+- Identified the earlier expanded Duolingo analysis without a declared document ID as supplemental, not a second RES-002.
+- Retained the earlier RES-002 copy as an archived version; the corrected Assignment A upload is authoritative going forward.
+- Confirmed corrected Assignment C is byte-identical to the existing repository source input.
+- RES-001 remains missing.
+- Exact corrected Assignment A and B raw files still need to be copied into GitHub source_inputs/; no claim that this archive step is complete.
+
 ## 2026-12-18 — Milestone 3: MVP learning experience specified
 - Added a scoped rhythm and pitch learning slice with a mixed capstone challenge.
 - Defined a sound/pattern-first lesson loop and touch-first response/feedback requirements.
@@ -14,7 +24,6 @@
 - Recorded delegated defaults for the first learner segment, instrument-free interaction, learning outcome, instructional approach, portfolio deployment, and initial device test matrix.
 - Updated product strategy baseline and open-question status.
 - No technical stack selected and no implementation started.
-- Research remains first-pass; supplied competitor claims and missing source references remain unresolved.
 
 ## 2026-12-18 — Preproduction bootstrap
 - Established project control and research structure.
