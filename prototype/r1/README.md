@@ -28,12 +28,13 @@ Open `index.html` in a modern browser. For the most reliable Web Audio behavior,
 
 1. Load the page. Confirm no sound starts automatically.
 2. Press **Play pulse** and **Play both**. Confirm each pattern is audible and distinct.
-3. Press **I'm ready**, choose the steady pulse, and confirm explanatory feedback appears.
-4. Select all four beat markers and continue.
-5. Select the rhythm layer with extra sounds between beats and continue.
-6. Play the new pattern, identify the steady pulse, and finish.
-7. Replay the lesson.
-8. Repeat at narrow mobile width and with keyboard navigation.
+3. Adjust the volume slider and press **Stop audio**. Confirm the level changes and scheduled sounds stop.
+4. Press **I'm ready**, choose the steady pulse, and confirm explanatory feedback appears.
+5. Select all four beat markers and continue.
+6. Select the rhythm layer with extra sounds between beats and continue.
+7. Play the new pattern, identify the steady pulse, and finish.
+8. Replay the lesson.
+9. Repeat at narrow mobile width and with keyboard navigation.
 
 Record browser, OS/device, outcome, and any issue in `../../06_QA_REVIEW/R1_PROTOTYPE_TEST_PLAN.md`.
 
