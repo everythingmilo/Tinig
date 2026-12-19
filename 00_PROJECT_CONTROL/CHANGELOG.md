@@ -1,3 +1,5 @@
+# Changelog
+
 ## 2026-12-19 — PRE-014 reconciled curriculum architecture
 - Audited Claude's completed PRE-014 proposal against the current product direction, curriculum evidence update, MVP learning spec, R1 lesson spec, QA plan, and R1 source.
 - Added `02_PRODUCT/CURRICULUM_ARCHITECTURE.md` and `02_PRODUCT/MVP_CURRICULUM_MAP.md` as canonical working references.
@@ -5,8 +7,6 @@
 - Simplified progression to transparent lesson states and mixed evidence; rejected chance-adjusted scoring, statistical mastery states, and fixed 2/7/21-day reviews for the MVP.
 - Updated D-007 wording, added D-014–D-019, resolved PRE-014/OQ-006/OQ-010/OQ-011/OQ-012 provisionally, and opened PRE-015 for R1 revision/validation preparation.
 - No production code, device testing, or learner testing was performed. No deployment or release.
-
-# Changelog
 
 ## 2026-12-18 — Additional pitch/notation evidence review
 - Added evidence on the comprehensibility of alternative notation systems, pitch-system/solfège trade-offs, and graphic rhythm notation guidance.
