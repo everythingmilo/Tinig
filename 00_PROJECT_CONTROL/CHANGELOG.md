@@ -6,6 +6,7 @@
 - Adopted a 13-lesson braided rhythm/pitch core; deferred R7 expanded rhythm symbols and P6 clef-less staff; made M2 an optional integrated capstone.
 - Simplified progression to transparent lesson states and mixed evidence; rejected chance-adjusted scoring, statistical mastery states, and fixed 2/7/21-day reviews for the MVP.
 - Updated D-007 wording, added D-014–D-019, resolved PRE-014/OQ-006/OQ-010/OQ-011/OQ-012 provisionally, and opened PRE-015 for R1 revision/validation preparation.
+- Added PRE-015's revised R1 specification, validation plan, and bounded PRE-016 implementation handoff.
 - No production code, device testing, or learner testing was performed. No deployment or release.
 
 ## 2026-12-18 — Additional pitch/notation evidence review
