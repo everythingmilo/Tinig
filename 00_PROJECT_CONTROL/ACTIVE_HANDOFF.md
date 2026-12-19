@@ -39,8 +39,8 @@ PRE-015 is complete:
 - Added `05_EXECUTION/PRE-016_R1_PROTOTYPE_REVISION_HANDOFF.md`.
 
 ## Next priorities
-1. Review PR #1 (curriculum architecture and synchronized documentation). It is a draft PR and has not been merged.
-2. Once the architecture PR is accepted, hand PRE-016 to Claude for a bounded revision of `prototype/r1/index.html` only. Claude must return the updated HTML, README, requirement-mapped report, and actual test evidence; no main-branch push or deployment.
+1. PRE-016 is now authorized for Claude handoff using the read-only source branch `curriculum/pre-014-reconciled-architecture`; the architecture PR #1 remains draft and unmerged.
+2. Claude revises `prototype/r1/index.html` only and returns the updated HTML, README, requirement-mapped report, and actual test evidence. Claude must not edit GitHub, push commits, merge a PR, or deploy.
 3. After the revised build is returned, run physical-device checks on iOS Safari, Android Chrome, and desktop Chrome.
 4. Run five-person novice usability/comprehension sessions using the revised validation plan.
 5. After R1/curriculum validation, complete design/accessibility and technical architecture; only then assign bounded full-app implementation.
