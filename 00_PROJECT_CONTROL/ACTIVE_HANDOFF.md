@@ -1,37 +1,45 @@
 # Active Handoff
 
 **Project:** Tinig  
-**Phase:** Preproduction — curriculum architecture and MVP validation  
-**Updated:** 2026-12-18  
-**Milestone:** R1 owner smoke-test passed; PRE-014 is active; focused pedagogy evidence update completed while Claude prepares its independent proposal.
+**Phase:** Preproduction — curriculum architecture complete; R1 revision and validation next  
+**Updated:** 2026-12-19  
+**Milestone:** PRE-014 reconciled and documented; no production code changed.
 
-## Corrected research intake
-The intended core set is Assignment A / RES-002 Duolingo Product & Learning Experience Analysis, Assignment B / RES-003 Music Theory Pedagogy & Interactive Digital Lesson Design, and Assignment C / RES-004 Competitor Analysis. Corrected A/B source files are archived and hash-verified. Earlier RES-002 version retained as archive; expanded Duolingo report without ID is supplemental. RES-001 remains missing and non-blocking.
+## Current source of truth
+- `02_PRODUCT/CURRICULUM_ARCHITECTURE.md` — canonical curriculum decisions and rationale.
+- `02_PRODUCT/MVP_CURRICULUM_MAP.md` — 13 core lessons, prerequisites, lesson cards, and deferred extensions.
+- `02_PRODUCT/MVP_LEARNING_SPEC.md` — product learning promise, constraints, assessment and validation gates.
+- `02_PRODUCT/FIRST_RHYTHM_LESSON_SPEC.md` — revised R1 lesson and prototype acceptance criteria.
+- `00_PROJECT_CONTROL/DECISION_LOG.md` — delegated defaults D-014 through D-019; all reversible and open to owner override.
 
-## Current product and prototype state
-- Product strategy and MVP learning specification are delegated working defaults, not validated learning-efficacy claims.
-- Curriculum is an MVP outline, not a complete course: rhythm A1–A5, pitch/tonal B1–B5, mixed capstone.
-- R1 “Find the Steady Beat” has a detailed lesson spec and a working HTML/CSS/JS Web Audio prototype.
-- Owner reports R1 works well in their browser. This is an owner smoke test only; target-device compatibility and beginner learning outcomes remain unverified.
-- No production stack has been selected. No public deployment is authorized.
+## PRE-014 outcome
+Claude delivered the completed independent proposal. ChatGPT audited it against the existing product defaults, the repository's focused curriculum-evidence workstream, MVP learning spec, R1 lesson spec, prototype test plan, and actual R1 source. The proposal is preserved as an input; its recommendations were not accepted wholesale.
 
-## Research update completed
-Added curriculum-evidence-update.md with focused primary-source checks covering sound-before-symbol as a non-universal approach, beginner notation misconceptions, auditory/visual integration, music-specific spacing evidence, retrieval practice, alternative notation comprehensibility, solfège system trade-offs, and graphic rhythm scaffolding. Research synthesis and pedagogy ledger were updated. This is not a systematic review and does not settle the final course order.
+**Accepted:** braided rhythm/pitch sequence; rhythm-first as a practical default; beat-referenced duration; silent beats; contour before step/leap; relative pitch map as a hypothesis; simple sound-to-rhythm-symbol bridge; no early solfège/note names; independent strands; latched unlocks; low-stakes retrieval and transfer.
 
-## Current priorities
-1. **PRE-014 — Curriculum architecture:** Claude independently proposes a complete, prerequisite-aware beginner curriculum. ChatGPT integrates and owns canonical documentation.
-2. **PRE-009/PRE-011 — R1 validation:** target-device checks and five-person novice usability/comprehension sessions.
-3. Continue primary-source audit and hands-on competitor workflow validation.
-4. After curriculum and interaction requirements stabilize, complete design/technical architecture and assign Claude bounded implementation work.
+**Simplified or deferred:** 13 core lessons rather than 15; R7 and P6 deferred; no clef-less staff; no separate ten-item unit exams; no nine-item Prove block; no chance-adjusted score, guess-probability classes, rolling evidence ledger, or five-state mastery model; no fixed 2/7/21-day schedule. M2 is an optional integrated capstone. See the architecture doc for the full reconciliation.
 
-## Multi-agent workflow
-- Claude's immediate task is a standalone Markdown proposal based on 02_PRODUCT/CURRICULUM_ARCHITECTURE_TASK.md; no code and no direct edits to shared source-of-truth documents.
-- ChatGPT remains accountable for review, evidence reconciliation, and synchronized documentation.
-- Later Claude implementation tasks will have explicit scope and acceptance criteria.
+## Research/evidence boundary
+- CE-01 through CE-09 remain the canonical evidence identifiers; Claude's reconstructed VE register is not adopted.
+- Sound-before-symbol is a defensible design principle, not a universal rule.
+- Notation misconceptions support explicit teaching; visual pitch-map evidence supports testing a scaffold, not claiming durable transfer.
+- Spacing and retrieval evidence supports revisiting and low-stakes recall, not fixed thresholds/intervals for Tinig.
+- Rhythm-first and braided sequencing are hypotheses; no reviewed evidence settles the optimal order.
+- Supplied RES-002/003/004 reports remain research inputs, not independent proof.
+- No novice learner or physical-device test has been completed. Learning efficacy is unknown.
 
-## Risks and limitations
-- Supplied reports are not all independently verified; evidence update is focused, not systematic.
-- No direct beginner interviews or formal novice testing have been run.
-- Owner browser smoke-test is not equivalent to device compatibility testing.
-- Learning efficacy is unknown.
-- No production stack or public deployment is approved.
+## R1 status
+The current `prototype/r1/index.html` remains a proof of concept. PRE-014's code inspection identified: answer wording leaks, response controls available before full playback, repeat-until-correct attempts on the same item, fixed answer positions, a non-failable construction task, a transfer item that does not meaningfully vary tempo/timbre, a beat-one accent, unequal layer loudness, and rhythm events that never land on beat onsets. It also lacks a visible playing state and uses a blocking alert on audio failure. Do not treat it as mastery evidence or expand it yet.
+
+## Next priorities
+1. **PRE-015 — R1 revision and validation handoff:** ChatGPT updates the R1 spec, acceptance criteria, and test script; no code until the spec is reconciled.
+2. **PRE-009/PRE-011:** physical-device audio checks on iOS Safari, Android Chrome, desktop Chrome; five-person novice usability/comprehension test after the R1 revision.
+3. Complete remaining high-priority primary-source verification and hands-on competitor checks.
+4. After R1/curriculum validation, complete design/accessibility and technical architecture; only then assign bounded implementation.
+
+## Guardrails
+- No production app implementation yet.
+- No production stack selected.
+- No public deployment or release authorized.
+- No accounts, analytics, or external data collection added.
+- Preserve research inputs; do not promote hypotheses to facts.
