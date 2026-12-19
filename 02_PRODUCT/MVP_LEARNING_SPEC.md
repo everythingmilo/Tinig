@@ -1,72 +1,73 @@
 # Tinig — MVP Learning Experience Specification
 
-**Status:** Delegated working specification. The curriculum below is an MVP outline, not a fully authored or validated course.  
-**Updated:** 2026-12-18  
-**Depends on:** RS-01, RS-03, RS-05, PRODUCT_STRATEGY_DRAFT.md
+**Status:** Delegated working specification, reconciled to PRE-014 on 2026-12-19; learner validation pending.  
+**Depends on:** RS-01, RS-03, RS-05, `PRODUCT_STRATEGY_DRAFT.md`, `CURRICULUM_ARCHITECTURE.md`
 
 ## 1. MVP learning promise
-A complete beginner can hear a short musical pattern, identify a meaningful difference, connect it to a simple visual/notational representation, and reconstruct or apply it in a new example. The MVP demonstrates a coherent learning loop across rhythm and pitch/tonal foundations; it is not a complete music theory course.
+A complete beginner can hear a short musical pattern, identify a meaningful difference, connect it to a simple visual or bounded notation representation, and reconstruct or apply it in a fresh example. The MVP demonstrates a coherent learning loop across rhythm and relative-pitch foundations; it is not a complete music theory course.
 
 ## 2. Learner starting point
 Assume the learner cannot read standard notation and does not know note names, intervals, scales, or time signatures. They can listen and tap/select, but have no physical instrument, microphone, or MIDI device. Do not assume a particular age, musical culture, genre, or language.
 
-## 3. Current curriculum outline — provisional
-This is the existing topic sequence, not the final prerequisite-aware course map. PRE-014 may revise its order, grouping, pacing, or dependencies.
+## 3. Canonical MVP curriculum
+See `CURRICULUM_ARCHITECTURE.md` and `MVP_CURRICULUM_MAP.md`.
 
-### Strand A — Rhythm
-- **A1 Beat vs. rhythm:** distinguish a regular underlying beat from the rhythm played over it.
-- **A2 Long and short sounds:** hear and compare contrasting durations.
-- **A3 Subdivision:** hear one beat divided into two even parts.
-- **A4 Simple rhythm notation:** connect heard patterns to a small notation vocabulary, initially quarter-note and paired eighth-note values; rests only if clearly teachable.
-- **A5 Transfer:** identify and represent a novel rhythm using the concepts above.
+Core lessons (13):
+- Rhythm: R1 beat vs rhythm; R2 one-/two-beat sound duration; R3 held sound vs silent beat; R4 two even sounds sharing one beat; R5 rhythm reconstruction; R6 quarter and paired-eighth rhythm symbols.
+- Relative pitch: P1 high/low; P2 up/down/same; P3 melodic contour; P4 adjacent movement vs skip; P5 relative pitch-map construction/reading.
+- Integration: M1 rhythm vs melody layer attention; M2 optional integrated tune reconstruction capstone.
 
-### Strand B — Pitch / tonal pattern
-- **B1 High and low:** compare and order pitches by relative height.
-- **B2 Melodic direction:** identify short patterns that move up, down, or repeat.
-- **B3 Step and leap:** distinguish small from larger pitch movement using controlled examples.
-- **B4 Pitch pattern to visual representation:** connect heard patterns to a vertical pitch map or constrained staff; defer full note naming and key signatures.
-- **B5 Transfer:** identify relative movement in a novel pattern.
+The recommended braid is R1 → R2 → R3 → P1 → P2 → P3 → R4 → R5 → P4 → P5 → R6 → M1 → M2. R1 and P1 are independent entry lessons; the learner can switch strands. M2 requires both dimensions and is optional. R7 (half-note/quarter-rest symbols) and P6 (clef-less staff) are deferred.
 
-### Capstone
-A mixed challenge combining simple rhythm and short tonal contour. Learner listens, identifies the target, and constructs a representation; feedback explains which dimension differs.
+## 4. Reusable lesson logic
+Aural anchor → attention cue → contrastive discovery → guided recognition/discrimination → name/represent → construction/reconstruction → fresh-example check → later review. Not every phase needs a separate screen. Each lesson should teach one primary listening distinction and add only the representation and vocabulary needed for that skill.
 
-## 4. Required curriculum architecture deliverable
-Before full application implementation, specify:
-- Course/unit map and explicit MVP boundary.
-- Prerequisites and dependency rationale for each concept.
-- Observable lesson-level learning objectives.
-- Lesson sequence and pacing/cognitive-load hypotheses with rationale.
-- Reusable lesson blueprint based on sound-first learning, contrast, guided practice, retrieval/construction, feedback, and transfer.
-- Exercise families, example-generation constraints, distractor logic, and feedback patterns.
-- Assessment evidence for recognition, discrimination, construction, recall, and transfer.
-- Explicit mastery/progression rules, retry behavior, and remediation.
-- Spaced/interleaved review model that does not become punitive or obscure learning evidence.
-- Fully specified representative lessons beyond R1, including rhythm and pitch.
-- Open pedagogical decisions (relative pitch representation, solfege/note naming, staff introduction) with recommended defaults and evidence limits.
-- Longer-term curriculum direction clearly separated from first-release scope.
-
-## 5. Reusable lesson interaction logic
-Context/audio anchor → attention cue → discrimination → response → explanatory feedback → representation → retrieval → transfer → later review. Not every lesson needs nine separate screens; preserve the instructional logic while keeping friction low.
+## 5. Representation and terminology
+- Begin a concept with meaningful sound, then connect its representation; sound-first is a default, not a universal law.
+- Explicitly teach notation conventions; do not assume noteheads, rests, staff positions, or spacing are self-explanatory.
+- Keep audio and its corresponding visual close together and temporally aligned.
+- Rhythm uses a horizontal beat grid, then a bounded conventional rhythm-symbol set (quarter and paired eighth notes).
+- Pitch uses neutral relational language and a relative vertical pitch map. The map is a scaffold, not standard staff notation or a note-name system.
+- Teach “adjacent move / skip” in plain language before optionally introducing “step / leap”; do not imply “step” means semitone.
+- No solfège, note names, clefs, standard pitch staff, meter, or time signatures in the MVP.
 
 ## 6. Interaction and accessibility
 - Play/replay/pause/stop and visible playing state; never autoplay before user gesture.
 - Short, consistent-loudness examples; no startling sounds.
-- Visual representations and labels; do not rely on color alone.
-- Clear non-audio instructions and controls; disclose when listening is essential.
+- Visual representations and labels; do not rely on colour alone.
+- Clear instructions and controls; disclose when listening is essential.
 - Large touch targets; mouse/keyboard support.
-- Avoid timing-sensitive grading initially.
+- Avoid timing-sensitive grading.
 - Do not penalize replay; calm retry path; no hearts/energy gate.
+- Audio failure voids the item and provides an inline retry path; it is not a learner error.
 
-## 7. Assessment model
-For each concept distinguish recognition, discrimination, construction, recall, and transfer. A correct multiple-choice answer alone is not evidence of transfer.
+## 7. Assessment and progress
+For each concept distinguish recognition, discrimination, construction/reconstruction, and fresh-example transfer. A correct multiple-choice answer alone is not evidence of transfer.
 
-Formative prototype targets: at least 4/5 novices complete core tasks without facilitator explanation, explain the listening target, and complete the novel transfer item; document exact failures. All should replay and recover from errors. These are usability/comprehension thresholds, not population efficacy evidence.
+MVP progress states are Not started, In progress, and Completed. A non-blocking Review suggested marker may appear after a missed later retrieval item. Completion means the learner finished the lesson and its independent check; it is not a claim of permanent mastery.
 
-## 8. MVP exclusions
-Full note-name memorization, all clefs, key signatures, scales, chord qualities/progressions, harmonic analysis, sight-reading fluency, extensive dictation, composition tools, instrument technique, microphone pitch detection, singing assessment, MIDI, AI tutor, complex learner model, accounts, social, leaderboards, teacher dashboards, payments, punitive streak/energy systems.
+Each lesson should include a small mixture of response formats and at least one independent check. Record first confirmed responses where useful for formative interpretation, but do not implement chance-adjusted scores, guessed-probability classes, rolling mastery ledgers, promotion/demotion thresholds, or a statistical learner model in the MVP.
+
+Unit recaps are short (about 3–5 items), low-stakes, and do not block the other strand. M1 and M2 assess integration; M2 reports rhythm and pitch layers separately.
+
+## 8. Review, retry, and remediation
+- Replay is unlimited and unpenalised during learning.
+- On a miss, explain the target feature, isolate it (pulse alone, layer solo, slow replay, pitch pair, or highlighted path), and offer a fresh parallel item.
+- Repeated difficulty may trigger a simpler contrast or a switch to the other strand; no lockout or loss of progress.
+- Offer a brief, skippable warm-up from prior material at a later session.
+- Interleave earlier skills in later lessons and recaps.
+- Use lesson distance and return-session context; do not hard-code 2/7/21-day intervals without task-specific evidence.
+- A missed review does not erase completion or relock a lesson.
 
 ## 9. Validation and implementation gates
-Full application implementation waits until R1's key audio interactions are validated on target devices; beginner testing informs revisions; curriculum architecture and representative lesson specs are complete; design/accessibility requirements are reviewed; and technical architecture/stack is selected against actual learning interactions.
+Full application implementation waits until:
+1. R1 is revised to meet `FIRST_RHYTHM_LESSON_SPEC.md` and its prototype acceptance criteria.
+2. Audio is checked on physical iOS Safari, Android Chrome, and desktop Chrome.
+3. Revised R1 and representative R2/P1 lessons are tested with five self-identified beginners, without coaching.
+4. Design/accessibility requirements are reviewed.
+5. Technical architecture and stack are selected against validated learning interactions.
+
+Five-person targets are formative usability/comprehension checks, not population efficacy evidence.
 
 ## 10. Evidence basis and limits
-RES-002/003/004 are research inputs, not independent proof of this exact sequence. RS-01 supports testing retrieval, spacing, and sound/pattern-to-symbol connections, but does not prove the current order is optimal. The curriculum remains a product design hypothesis until reviewed and tested with learners.
+CE-01 to CE-09 in `01_RESEARCH/workstreams/curriculum-evidence-update.md` inform the current defaults. They support testing sound-to-symbol connections, explicit notation teaching, coordinated audio/visual layout, relative visual pitch scaffolds, retrieval, and spacing. They do not establish the optimal course order, the best pitch map, mastery thresholds, or exact review intervals. RES-002/003/004 remain research inputs, not independent proof of this exact sequence. Learning efficacy is unknown.
