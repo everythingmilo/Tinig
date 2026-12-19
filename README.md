@@ -2,7 +2,7 @@
 
 Tinig is a beginner-oriented, responsive web learning experience for music theory and ear training. It aims to make musical literacy approachable through guided, playful, interactive learning while developing real understanding.
 
-**Status:** Preproduction — curriculum architecture complete as a working default; R1 revision and validation next.  
+**Status:** Preproduction — curriculum architecture complete as a working default; R1 prototype revision next.  
 **Source of truth:** This repository. Chat conversations are not authoritative project state.
 
 ## Start here
@@ -21,6 +21,8 @@ Tinig is a beginner-oriented, responsive web learning experience for music theor
 - [MVP Curriculum Map](02_PRODUCT/MVP_CURRICULUM_MAP.md) — 13 lesson cards, prerequisites, and deferred extensions.
 - [MVP Learning Spec](02_PRODUCT/MVP_LEARNING_SPEC.md)
 - [R1 Lesson Spec](02_PRODUCT/FIRST_RHYTHM_LESSON_SPEC.md)
+- [R1 Revised Validation Plan](06_QA_REVIEW/R1_REVISED_VALIDATION_PLAN.md)
+- [PRE-016 R1 Prototype Handoff](05_EXECUTION/PRE-016_R1_PROTOTYPE_REVISION_HANDOFF.md)
 
 ## Project areas
 - 00_PROJECT_CONTROL — brief, rules, decisions, tasks, handoffs
