@@ -19,15 +19,17 @@ The owner delegated routine preproduction/product decisions to the ChatGPT proje
 - Primary learner: self-directed absolute beginner / near-beginner curious about understanding music and developing listening skills, without an instrument-learning commitment.
 - MVP: theory + ear training; exclude instrument-performance instruction.
 - No physical instrument, microphone, or MIDI requirement. Browser-generated audio and virtual response controls are proposed; target-device feasibility remains to be tested.
-- Minimum learning outcome: hear, distinguish, represent, and reconstruct simple rhythmic and tonal patterns, connecting sound to basic notation/terminology.
-- Instruction: sound/pattern first, guided discrimination, retrieval/construction, transfer, and spaced review.
+- Minimum learning outcome: hear, distinguish, represent, and reconstruct simple rhythmic and tonal patterns; connect sound to a bounded rhythm-notation vocabulary and relative pitch map.
+- Instruction: sound/pattern first, guided discrimination, construction/retrieval, fresh-example transfer, and low-friction review.
+- Curriculum architecture: 13 core lessons in a braided rhythm/pitch sequence; integrated capstone is optional; see `02_PRODUCT/CURRICULUM_ARCHITECTURE.md` and `02_PRODUCT/MVP_CURRICULUM_MAP.md`.
+- MVP does not include standard pitch staff notation, clefs, note names, solfège, meter/time signatures, harmony, timing-graded tapping, or a statistical mastery engine.
 - Single-user portfolio-grade responsive web product; no accounts or cross-device sync in MVP.
 - Initial device test matrix: iOS Safari, Android Chrome, desktop Chrome.
 - See DECISION_LOG.md for rationale/status.
 
 ## Multi-agent roles
 - ChatGPT/Codex: orchestration, product framing, curriculum integration, planning, synthesis, QA, milestone reporting.
-- Claude: first an independent curriculum-architecture reviewer/proposer during preproduction; later candidate primary implementation agent after curriculum, design, and technical gates.
+- Claude: independent curriculum proposer completed PRE-014; later candidate implementation agent after curriculum, design, and technical gates.
 - Gemini: candidate independent research/second-opinion agent.
 - NotebookLM: source-grounded synthesis over curated sources.
 - Verify access/capabilities per task; never assume an agent has repository access.
@@ -45,4 +47,4 @@ The owner delegated routine preproduction/product decisions to the ChatGPT proje
 10. No spending, irreversible account actions, external commitments, or public release without explicit authorization.
 
 ## Current gate
-The owner reports R1 works well in their browser. Formal device-matrix and beginner-user validation remain outstanding. The curriculum is currently an MVP outline plus one detailed R1 lesson, not a complete sequenced/authored course. Complete curriculum architecture before full application implementation.
+PRE-014 curriculum architecture is complete as a reconciled working default, not a learner-validated course. R1 remains a proof of concept with documented assessment/audio-cue problems and must be revised against the canonical lesson spec. Physical-device audio checks and five-person novice testing remain outstanding. No production stack is selected and no public deployment is authorized.
