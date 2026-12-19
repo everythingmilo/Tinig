@@ -1,21 +1,23 @@
 # Active Handoff
 
 **Project:** Tinig  
-**Phase:** Preproduction — curriculum architecture complete; R1 revision and validation next  
+**Phase:** Preproduction — curriculum architecture complete; R1 prototype revision next  
 **Updated:** 2026-12-19  
-**Milestone:** PRE-014 reconciled and documented; no production code changed.
+**Milestone:** PRE-014 reconciled; PRE-015 R1 specification and validation package complete; no production code changed.
 
 ## Current source of truth
 - `02_PRODUCT/CURRICULUM_ARCHITECTURE.md` — canonical curriculum decisions and rationale.
 - `02_PRODUCT/MVP_CURRICULUM_MAP.md` — 13 core lessons, prerequisites, lesson cards, and deferred extensions.
 - `02_PRODUCT/MVP_LEARNING_SPEC.md` — product learning promise, constraints, assessment and validation gates.
-- `02_PRODUCT/FIRST_RHYTHM_LESSON_SPEC.md` — revised R1 lesson and prototype acceptance criteria.
+- `02_PRODUCT/FIRST_RHYTHM_LESSON_SPEC.md` — revised R1 instructional specification and prototype acceptance criteria.
+- `06_QA_REVIEW/R1_REVISED_VALIDATION_PLAN.md` — physical-device matrix and five-person novice test protocol.
+- `05_EXECUTION/PRE-016_R1_PROTOTYPE_REVISION_HANDOFF.md` — bounded Claude implementation handoff.
 - `00_PROJECT_CONTROL/DECISION_LOG.md` — delegated defaults D-014 through D-019; all reversible and open to owner override.
 
 ## PRE-014 outcome
-Claude delivered the completed independent proposal. ChatGPT audited it against the existing product defaults, the repository's focused curriculum-evidence workstream, MVP learning spec, R1 lesson spec, prototype test plan, and actual R1 source. The proposal is preserved as an input; its recommendations were not accepted wholesale.
+Claude delivered the completed independent proposal. ChatGPT audited it against the existing product defaults, the repository's focused curriculum-evidence workstream, MVP learning spec, R1 lesson spec, prototype test plan, and actual R1 source. The proposal was not accepted wholesale.
 
-**Accepted:** braided rhythm/pitch sequence; rhythm-first as a practical default; beat-referenced duration; silent beats; contour before step/leap; relative pitch map as a hypothesis; simple sound-to-rhythm-symbol bridge; no early solfège/note names; independent strands; latched unlocks; low-stakes retrieval and transfer.
+**Accepted:** braided rhythm/pitch sequence; rhythm-first as a practical default; beat-referenced duration; silent beats; contour before step/leap; relative pitch map as a hypothesis; bounded sound-to-rhythm-symbol bridge; no early solfège/note names; independent strands; latched unlocks; construction and fresh-example transfer.
 
 **Simplified or deferred:** 13 core lessons rather than 15; R7 and P6 deferred; no clef-less staff; no separate ten-item unit exams; no nine-item Prove block; no chance-adjusted score, guess-probability classes, rolling evidence ledger, or five-state mastery model; no fixed 2/7/21-day schedule. M2 is an optional integrated capstone. See the architecture doc for the full reconciliation.
 
@@ -29,13 +31,19 @@ Claude delivered the completed independent proposal. ChatGPT audited it against 
 - No novice learner or physical-device test has been completed. Learning efficacy is unknown.
 
 ## R1 status
-The current `prototype/r1/index.html` remains a proof of concept. PRE-014's code inspection identified: answer wording leaks, response controls available before full playback, repeat-until-correct attempts on the same item, fixed answer positions, a non-failable construction task, a transfer item that does not meaningfully vary tempo/timbre, a beat-one accent, unequal layer loudness, and rhythm events that never land on beat onsets. It also lacks a visible playing state and uses a blocking alert on audio failure. Do not treat it as mastery evidence or expand it yet.
+The current `prototype/r1/index.html` remains a proof of concept and does not conform to the revised specification. Code inspection found answer leaks, fixed answer positions, repeat-until-correct on the same items, non-failable construction, weak transfer, unintended loudness/register/accent/onset cues, and no meaningful visible playing state. It also uses a blocking alert on audio failure.
+
+PRE-015 is complete:
+- Revised `FIRST_RHYTHM_LESSON_SPEC.md`.
+- Added `06_QA_REVIEW/R1_REVISED_VALIDATION_PLAN.md`.
+- Added `05_EXECUTION/PRE-016_R1_PROTOTYPE_REVISION_HANDOFF.md`.
 
 ## Next priorities
-1. **PRE-015 — R1 revision and validation handoff:** ChatGPT updates the R1 spec, acceptance criteria, and test script; no code until the spec is reconciled.
-2. **PRE-009/PRE-011:** physical-device audio checks on iOS Safari, Android Chrome, desktop Chrome; five-person novice usability/comprehension test after the R1 revision.
-3. Complete remaining high-priority primary-source verification and hands-on competitor checks.
-4. After R1/curriculum validation, complete design/accessibility and technical architecture; only then assign bounded implementation.
+1. Review PR #1 (curriculum architecture and synchronized documentation). It is a draft PR and has not been merged.
+2. Once the architecture PR is accepted, hand PRE-016 to Claude for a bounded revision of `prototype/r1/index.html` only. Claude must return the updated HTML, README, requirement-mapped report, and actual test evidence; no main-branch push or deployment.
+3. After the revised build is returned, run physical-device checks on iOS Safari, Android Chrome, and desktop Chrome.
+4. Run five-person novice usability/comprehension sessions using the revised validation plan.
+5. After R1/curriculum validation, complete design/accessibility and technical architecture; only then assign bounded full-app implementation.
 
 ## Guardrails
 - No production app implementation yet.
