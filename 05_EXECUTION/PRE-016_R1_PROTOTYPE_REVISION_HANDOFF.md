@@ -4,7 +4,7 @@
 **Task:** PRE-016  
 **Owner:** ChatGPT project orchestrator  
 **Implementer:** Claude (bounded prototype task)  
-**Status:** Ready to hand off after owner review of PR #1  
+**Status:** Owner-authorized for handoff on 2026-12-19; use this branch as the read-only source of truth for PRE-016  
 **Branch / source of truth:** `everythingmilo/Tinig`, branch `curriculum/pre-014-reconciled-architecture` contains the revised R1 specification and canonical curriculum. Do not modify `main`.
 
 ## Objective
