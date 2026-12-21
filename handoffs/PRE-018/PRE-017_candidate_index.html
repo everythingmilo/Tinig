@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f4ee">
+<title>Tinig — R1 prototype: beat and rhythm</title>
+<style>
+:root{--ink:#1d2928;--muted:#4f5e5a;--paper:#f6f4ee;--card:#fffefb;--green:#1e6a55;--green-d:#14503f;--green2:#dcefe5;--coral:#e8765a;--coral-d:#a83e25;--yellow:#f3cb69;--line:#dad7cc;--line2:#b4b09f;--warn:#fff1ec;--ok:#e6f4ea;--focus:#0b57d0;--shadow:0 10px 28px #243d3214}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 ui-rounded,"Avenir Next",Avenir,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:8px 12px;z-index:20;border-radius:8px}
+.skip:focus{left:8px;top:8px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.shell{max-width:980px;margin:0 auto;padding:14px 16px 56px}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.logo{font-size:24px;font-weight:900;letter-spacing:-1.2px;color:var(--green)}
+.logo span{color:var(--coral-d)}
+.steplabel{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+.progress{flex:1;min-width:60px;height:8px;border-radius:20px;background:#e3e0d5;overflow:hidden}
+.progress>i{display:block;height:100%;width:0;background:var(--green);border-radius:20px}
+.soundbar{position:sticky;top:0;z-index:6;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;background:var(--paper);padding:8px 0;border-bottom:1px solid var(--line);margin-bottom:18px}
+.status{font-weight:700;font-size:14px;border:1px solid var(--line2);border-radius:999px;padding:5px 12px;white-space:nowrap;background:var(--card);min-height:34px;display:inline-flex;align-items:center}
+.vol{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;margin-left:auto}
+.vol input{width:min(26vw,150px);accent-color:var(--green);height:44px;margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:26px;align-items:start}
+.side{position:sticky;top:70px}
+.sidecard{background:#ecebe2;border-radius:18px;padding:16px 18px;margin-bottom:12px}
+.sidecard h2{font-size:14px;margin:0 0 8px}
+.steps{list-style:none;margin:0;padding:0;font-size:14px;color:var(--muted)}
+.steps li{display:flex;gap:9px;align-items:center;padding:6px 0}
+.steps b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#fff;font-size:12px;color:var(--ink);flex:none}
+.steps li[aria-current="step"]{color:var(--green-d);font-weight:800}
+.steps li[aria-current="step"] b{background:var(--green);color:#fff}
+.steps li.done b{background:#cde3d6}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;font-weight:800;color:var(--green-d);margin:0 0 6px}
+h1.title{font-size:clamp(28px,5.2vw,42px);line-height:1.1;letter-spacing:-1.2px;margin:0 0 10px}
+h1.title:focus{outline:none}
+.sub{color:var(--muted);font-size:17px;max-width:640px;margin:0 0 20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(14px,3.6vw,30px);box-shadow:var(--shadow)}
+.panel h2{font-size:20px;margin:0 0 6px;letter-spacing:-.3px}
+.note{font-size:14px;color:var(--muted);margin:8px 0}
+.newnote{display:inline-block;background:#f6ecd0;color:#5d4510;font-weight:800;font-size:13px;border-radius:999px;padding:4px 12px;margin:0 0 12px}
+.btn{border:0;border-radius:14px;padding:10px 18px;min-height:48px;font-weight:800;background:var(--green2);color:var(--green-d)}
+.btn.primary{background:var(--green);color:#fff}
+.btn.accent{background:var(--coral);color:#2a1f1b}
+.btn.quiet{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1.5px var(--line2)}
+.btn:disabled{opacity:.5}
+.btn.small{min-height:44px;padding:6px 14px;font-size:15px}
+.player{border:1.5px solid var(--line);border-radius:18px;padding:14px;background:#fff;margin:12px 0}
+.player.heard{border-color:var(--green)}
+.ptitle{font-weight:800}
+.pdesc{font-size:14px;color:var(--muted)}
+.prow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.pstat{font-size:14px;font-weight:700;margin-left:2px}
+.pbar{height:6px;border-radius:6px;background:#e5e2d7;overflow:hidden;margin-top:10px}
+.pbar[hidden]{display:none}
+.pbar>i{display:block;height:100%;width:0;background:var(--green)}
+.perr{margin-top:10px;padding:12px;border-radius:12px;background:var(--warn);border:1.5px solid var(--coral-d);font-size:15px}
+.perr[hidden]{display:none}
+.perr p{margin:0 0 8px}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.key{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px;font-size:14px;color:var(--muted)}
+.gate{font-size:14px;font-weight:700;margin:10px 0}
+.choices{border:0;padding:0;margin:12px 0}
+.choices legend{font-weight:800;padding:0;margin-bottom:8px}
+.choice{position:relative;display:flex;align-items:center;gap:10px;border:2px solid var(--line2);border-radius:16px;padding:14px 16px;min-height:60px;margin-bottom:10px;background:#fff;font-weight:800}
+.choice input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.choice input:disabled{cursor:default}
+.choice .mark{width:22px;height:22px;border-radius:50%;border:2px solid var(--line2);flex:none;display:grid;place-items:center;font-size:13px;color:#fff}
+.choice:has(input:checked){border-color:var(--green);background:var(--green2)}
+.choice:has(input:checked) .mark{background:var(--green);border-color:var(--green)}
+.choice:has(input:checked) .mark::before{content:"✓"}
+.choice:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+.choice:has(input:disabled){opacity:.6}
+.choice.locked{opacity:1}
+.choice .cbody{flex:1;min-width:0}
+.feedback{margin:14px 0;padding:14px 16px;border-radius:14px;border:2px solid var(--line2);background:#f4f4ee}
+.feedback:focus{outline:3px solid var(--focus)}
+.feedback.ok{background:var(--ok);border-color:var(--green)}
+.feedback.no{background:var(--warn);border-color:var(--coral-d)}
+.feedback h2{margin:0 0 4px;font-size:17px}
+.feedback p{margin:4px 0}
+.feedback .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:16px}
+.defs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.def{border:1.5px solid var(--line);border-radius:16px;padding:14px;background:#fff}
+.def h2{margin:0 0 4px;font-size:20px;color:var(--green-d)}
+.def p{margin:0;font-size:15px}
+.rowwrap{margin:14px 0}
+.beatrow,.mrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr) minmax(0,.7fr));gap:4px}
+.bcell,.gcell{min-height:72px;min-width:0;padding:5px 0;border:2px solid var(--line2);border-radius:12px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:18px;line-height:1.1;color:var(--green-d)}
+.bcell{background:#eef0ea}
+.gcell{border-style:dashed;justify-content:flex-end}
+.bcell .bm{font-size:16px;color:var(--ink)}
+.bcell .hm,.gcell .hm{min-height:24px;font-size:20px}
+.bcell[aria-pressed="true"],.gcell[aria-pressed="true"]{background:var(--green2);border-color:var(--green)}
+.bcell:disabled,.gcell:disabled{opacity:.6}
+.bcell[aria-pressed="true"]:disabled,.gcell[aria-pressed="true"]:disabled{opacity:.9}
+.bcell.now{box-shadow:inset 0 -8px 0 var(--ink)}
+.bcell.extra,.gcell.extra{border-style:dashed;border-color:var(--coral-d);background:var(--warn);color:var(--coral-d)}
+.bcell.miss,.gcell.miss{border-style:dashed;border-color:var(--green);background:#fff}
+.legend{font-size:13px;color:var(--muted);margin:6px 0}
+.prompt{font-weight:700;margin:12px 0 4px}
+.opt-card{display:block}
+.optname{font-weight:800;display:block;margin-bottom:6px}
+.mrow{gap:3px;margin:4px 0}
+.mb,.mg{height:40px;border:1.5px solid var(--line2);border-radius:7px;background:#eef0ea;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-size:12px;line-height:1.1;padding:2px 0;color:var(--green-d)}
+.mg{background:#fff;border-style:dashed;justify-content:flex-end}
+.mb.on,.mg.on{background:var(--green2);border-color:var(--green)}
+.mb span:first-child{color:var(--ink)}
+.hidden{display:none!important}
+.footer{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted)}
+.debug{margin-top:24px;border:1.5px dashed var(--line2);border-radius:14px;padding:12px;font-size:12px;background:#fff}
+.debug pre{white-space:pre-wrap;word-break:break-word;margin:6px 0 0;max-height:220px;overflow:auto}
+.big{font-size:44px;line-height:1}
+@media (max-width:820px){.layout{display:block}.side{display:none}}
+@media (max-width:560px){.cols2,.defs{grid-template-columns:1fr}.steplabel{display:none}.panel{border-radius:18px}.vol{margin-left:0}.actions .btn{flex:1 1 100%}}
+@media (max-width:380px){.bcell,.gcell{min-height:68px}.beatrow{gap:2px}.panel{padding:12px}.shell{padding:12px 12px 48px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to lesson</a>
+<div class="shell">
+  <header class="top" role="banner">
+    <div class="logo" aria-label="Tinig">tinig<span>.</span></div>
+    <div class="steplabel" id="stepLabel"></div>
+    <div class="progress" id="progressTrack" role="progressbar" aria-label="Lesson progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="progress"></i></div>
+  </header>
+  <div class="soundbar" role="region" aria-label="Sound controls">
+    <div class="status" id="status" role="status" aria-live="polite">Sound off</div>
+    <button class="btn quiet small" id="stopAll" type="button">■ Stop</button>
+    <label class="vol">Volume <input id="volume" type="range" min="0" max="100" step="5" value="65" aria-valuetext="65 percent"></label>
+  </div>
+  <div class="layout">
+    <main id="main"><div id="screen"></div></main>
+    <aside class="side" aria-label="Lesson steps">
+      <div class="sidecard"><h2>In this lesson</h2><ol class="steps" id="steps"></ol></div>
+      <div class="sidecard"><h2>Good to know</h2><p class="note" style="margin:0">Headphones help. No sound on a phone? Raise the volume and check the silent switch. Replay as often as you like.</p></div>
+    </aside>
+  </div>
+  <div class="footer" role="contentinfo"><span>Prototype R1 — for testing, not the finished app. Nothing is saved or sent anywhere.</span><button class="btn quiet small" id="startOver" type="button">Start over</button></div>
+  <div id="debug"></div>
+</div>
+<div id="sr" class="sr-only" aria-live="polite"></div>
+<noscript><p style="padding:20px">This lesson needs JavaScript to play its sounds.</p></noscript>
+<script>
+(function () {
+'use strict';
+
+/* =====================================================================
+   Parameters (all optional; the lesson works with none)
+   ?seed=N     reproducible examples        ?beats=4..16  example length (test variable)
+   ?passes=1..3 times the build clip repeats ?debug=1      facilitator panel + test hooks
+   ===================================================================== */
+const Q = new URLSearchParams(location.search);
+const DEBUG = Q.get('debug') === '1';
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const BEATS = clamp(parseInt(Q.get('beats'), 10) || 8, 4, 16);
+const PASSES = clamp(parseInt(Q.get('passes'), 10) || 2, 1, 3);
+function newSeed() {
+  if (window.crypto && crypto.getRandomValues) return crypto.getRandomValues(new Uint32Array(1))[0];
+  return Math.floor(Math.random() * 4294967296);
+}
+const FIXED_SEED = Q.has('seed') ? (parseInt(Q.get('seed'), 10) >>> 0) : null;
+
+/* ---------- small utilities ---------- */
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const rint = (r, a, b) => a + Math.floor(r() * (b - a + 1));
+const pick = (r, arr) => arr[Math.floor(r() * arr.length)];
+function shuffle(r, arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+const sameSet = (a, b) => { const A = new Set(a), B = new Set(b); return A.size === B.size && [...A].every(x => B.has(x)); };
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+function h(tag, props, ...kids) {
+  const n = document.createElement(tag);
+  if (props) for (const k of Object.keys(props)) {
+    const v = props[k];
+    if (v == null || v === false) continue;
+    if (k === 'class') n.className = v;
+    else if (k === 'text') n.textContent = v;
+    else if (k.slice(0, 2) === 'on') n.addEventListener(k.slice(2), v);
+    else if (v === true) n.setAttribute(k, '');
+    else n.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) { if (c == null || c === false) continue; n.append(c.nodeType ? c : document.createTextNode(String(c))); }
+  return n;
+}
+const $ = (s, r) => (r || document).querySelector(s);
+const srLive = $('#sr');
+function announce(msg) { srLive.textContent = ''; setTimeout(() => { srLive.textContent = msg; }, 40); }
+
+/* =====================================================================
+   Sound design: four short synthesised voices, no external assets.
+   Loudness is equalised across ALL voices by an A-weighted energy index
+   (so the pulse is not louder or brighter than the rhythm layer), with
+   every voice capped at the same peak. Attack >= 5 ms, smooth decay,
+   no hard transients.
+   ===================================================================== */
+const VOICES = {
+  tick:    { name: 'tick',    adj: 'low',  f: 392, partials: [[1, 1], [3, 0.22]],             atk: 0.006, tau: 0.032 },
+  bell:    { name: 'bell',    adj: 'high', f: 988, partials: [[1, 1], [2.76, 0.28], [5.4, 0.08]], atk: 0.008, tau: 0.060 },
+  pluck:   { name: 'pluck',   adj: 'low',  f: 220, partials: [[1, 1], [2, 0.45], [3, 0.2]],  atk: 0.005, tau: 0.050 },
+  whistle: { name: 'whistle', adj: 'high', f: 659, partials: [[1, 1], [2, 0.12]],            atk: 0.022, tau: 0.085 }
+};
+const PAIRS = { A: ['tick', 'bell'], T: ['pluck', 'whistle'] };
+const PEAK_CAP = 0.45;
+function aWeightDb(f) { const f2 = f * f; const ra = (12194 ** 2 * f2 * f2) / ((f2 + 20.6 ** 2) * Math.sqrt((f2 + 107.7 ** 2) * (f2 + 737.9 ** 2)) * (f2 + 12194 ** 2)); return 20 * Math.log10(ra) + 2.0; }
+function loudnessIndex(v) { let s = 0; for (const p of v.partials) { const w = Math.pow(10, aWeightDb(v.f * p[0]) / 20); s += (p[1] * w) ** 2; } return Math.sqrt(s * (v.atk / 3 + v.tau / 2)); }
+(function normalise() {
+  let T = Infinity;
+  const vs = Object.keys(VOICES).map(k => VOICES[k]);
+  vs.forEach(v => { v.sumAmp = v.partials.reduce((s, p) => s + p[1], 0); v.L = loudnessIndex(v); T = Math.min(T, v.L * PEAK_CAP / v.sumAmp); });
+  vs.forEach(v => { v.gain = T / v.L; v.peak = v.gain * v.sumAmp; v.decay = 6.9 * v.tau; v.total = v.atk + v.decay + 0.012; });
+})();
+const voiceLabel = v => 'the ' + VOICES[v].adj + ' ' + VOICES[v].name;
+
+function renderEvent(ctx, dest, t, voiceName, db) {
+  const v = VOICES[voiceName], lvl = Math.pow(10, (db || 0) / 20);
+  const env = ctx.createGain();
+  env.gain.setValueAtTime(0, t);
+  env.gain.linearRampToValueAtTime(1, t + v.atk);
+  env.gain.exponentialRampToValueAtTime(0.001, t + v.atk + v.decay);
+  env.gain.linearRampToValueAtTime(0, t + v.total);
+  env.connect(dest);
+  const out = [];
+  for (const p of v.partials) {
+    const o = ctx.createOscillator(); o.type = 'sine'; o.frequency.value = v.f * p[0];
+    const g = ctx.createGain(); g.gain.value = p[1] * v.gain * lvl;
+    o.connect(g); g.connect(env); o.start(t); o.stop(t + v.total + 0.01); out.push(o);
+  }
+  return out;
+}
+
+/* ---------- plans: a clip (pure data) -> timed events on the audio clock ---------- */
+const LEAD = 0.18, TAIL = 0.5;
+function buildPlan(clip, mode) {
+  const sd = 30 / clip.bpm, S = clip.S, P = clip.passes, ev = [];
+  for (let p = 0; p < P; p++) {
+    if (mode !== 'rhythm') for (const s of clip.pulse.slots) ev.push({ t: LEAD + (p * S + s) * sd, voice: clip.pulse.voice, db: 0, role: 'pulse', slot: s, pass: p });
+    if (mode !== 'pulse') for (const s of clip.rhythm.slots) ev.push({ t: LEAD + (p * S + s) * sd, voice: clip.rhythm.voice, db: clip.rhythm.db, role: 'rhythm', slot: s, pass: p });
+  }
+  ev.sort((a, b) => a.t - b.t);
+  return { events: ev, duration: LEAD + P * S * sd + TAIL, slotDur: sd, S: S, passes: P, mode: mode };
+}
+const singleHitPlan = voice => ({ events: [{ t: LEAD, voice: voice, db: 0, role: 'preview', slot: 0, pass: 0 }], duration: LEAD + 0.7, slotDur: 0.3, S: 1, passes: 1, mode: 'preview' });
+function renderOffline(plan, sr) {
+  sr = sr || 44100;
+  const ctx = new OfflineAudioContext(1, Math.ceil(sr * plan.duration), sr);
+  const m = ctx.createGain(); m.gain.value = 1; m.connect(ctx.destination);
+  plan.events.forEach(e => renderEvent(ctx, m, e.t, e.voice, e.db));
+  return ctx.startRendering().then(b => Array.from(b.getChannelData(0)));
+}
+
+/* =====================================================================
+   Audio engine: starts only from a user gesture, schedules on the
+   Web Audio clock, reports playing / finished / stopped / unavailable.
+   ===================================================================== */
+const Engine = (function () {
+  let ctx = null, master = null, analyser = null, cur = null, seq = 0, mon = null, vol = 0.65, failNext = false;
+  const subs = new Set();
+  const emit = e => subs.forEach(f => { try { f(e); } catch (x) { console.error(x); } });
+  const volGain = v => 0.9 * v * v;
+  async function ensure() {
+    if (failNext) { failNext = false; throw new Error('Simulated audio failure'); }
+    if (ctx && ctx.state === 'closed') { ctx = null; master = null; analyser = null; }
+    if (!ctx) {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!C) { const e = new Error('Web Audio is not available in this browser'); e.code = 'unsupported'; throw e; }
+      ctx = new C({ latencyHint: 'interactive' });
+      master = ctx.createGain(); master.gain.value = volGain(vol); master.connect(ctx.destination);
+      if (DEBUG) { analyser = ctx.createAnalyser(); analyser.fftSize = 2048; master.connect(analyser); }
+      ctx.onstatechange = () => { if (cur && ctx.state !== 'running') stop('interrupted'); };
+    }
+    if (ctx.state !== 'running') await ctx.resume();
+    if (ctx.state !== 'running') throw new Error('The browser did not start audio');
+  }
+  async function play(plan, key) {
+    stop('replaced', true);
+    const token = ++seq;
+    emit({ type: 'state', state: 'starting', key });
+    try { await ensure(); } catch (err) {
+      if (token !== seq) return false;
+      cur = null; emit({ type: 'state', state: 'unavailable', key, error: err }); return false;
+    }
+    if (token !== seq) return false;
+    try {
+      const t0 = ctx.currentTime + 0.06;
+      const session = ctx.createGain(); session.gain.value = 1; session.connect(master);
+      const nodes = [];
+      for (const e of plan.events) renderEvent(ctx, session, t0 + e.t, e.voice, e.db).forEach(o => nodes.push(o));
+      cur = { key, token, session, nodes, t0, endAt: t0 + plan.duration, plan };
+    } catch (err) {
+      cur = null; emit({ type: 'state', state: 'unavailable', key, error: err }); return false;
+    }
+    emit({ type: 'state', state: 'playing', key, duration: plan.duration });
+    clearInterval(mon);
+    mon = setInterval(() => {
+      if (!cur || cur.token !== token) { clearInterval(mon); return; }
+      emit({ type: 'progress', key: cur.key, pos: pos(), duration: cur.plan.duration });
+      if (ctx.currentTime >= cur.endAt) {
+        const c = cur; cur = null; clearInterval(mon);
+        setTimeout(() => { try { c.session.disconnect(); } catch (_) {} }, 200);
+        emit({ type: 'state', state: 'finished', key: c.key });
+      }
+    }, 40);
+    return true;
+  }
+  function stop(reason, silent) {
+    if (!cur) return false;
+    const c = cur; cur = null; clearInterval(mon); seq++;
+    try {
+      const t = ctx.currentTime;
+      c.session.gain.cancelScheduledValues(t); c.session.gain.setValueAtTime(c.session.gain.value, t); c.session.gain.linearRampToValueAtTime(0, t + 0.03);
+      c.nodes.forEach(n => { try { n.stop(t + 0.05); } catch (_) {} });
+      setTimeout(() => { try { c.session.disconnect(); } catch (_) {} }, 250);
+    } catch (_) {}
+    if (!silent) emit({ type: 'state', state: 'stopped', key: c.key, reason });
+    return true;
+  }
+  function pos() { return cur ? ctx.currentTime - cur.t0 - (ctx.outputLatency || 0) : null; }
+  function setVolume(v) { vol = v; if (master) master.gain.setTargetAtTime(volGain(v), ctx.currentTime, 0.02); }
+  return {
+    play, stop, pos, setVolume,
+    on(fn) { subs.add(fn); return () => subs.delete(fn); },
+    isPlaying: () => !!cur,
+    simulateFailureOnce() { failNext = true; },
+    debugGain: () => (master ? master.gain.value : null),
+    debugPeak() { if (!analyser) return null; const d = new Float32Array(analyser.fftSize); analyser.getFloatTimeDomainData(d); let m = 0; for (const x of d) m = Math.max(m, Math.abs(x)); return m; },
+    debugState: () => (ctx ? ctx.state : 'none'),
+    debugCtxCount: () => (ctx ? 1 : 0),
+    debugSuspend: () => (ctx ? ctx.suspend() : null)
+  };
+})();
+
+/* =====================================================================
+   Item generation (pure data; seeded; constraint-checked).
+   Slots are the unit of time: 2 slots = 1 beat. The pulse sits on every
+   second slot starting at `phase`. The rhythm layer may use any slot.
+   ===================================================================== */
+const beatSlotList = (B, phase) => Array.from({ length: B }, (_, k) => phase + 2 * k);
+/* Count relation = rhythm-layer events vs. the B pulse events.
+   pulseMore: rhythm has fewer events than the pulse; equal: same count; pulseFewer: rhythm has more. */
+const REL = ['pulseMore', 'equal', 'pulseFewer'];
+function relRange(B, rel) {
+  if (rel === 'equal') return [B, B];
+  if (rel === 'pulseMore') return [Math.max(2, Math.ceil(0.375 * B)), Math.max(2, B - 2)];
+  return [Math.floor(1.25 * B), Math.floor(1.375 * B)];
+}
+/* Per session, the five identification items get exactly 2 x pulseFewer, 2 x pulseMore, 1 x equal.
+   G4 (the deliberate 'busier rhythm' conflict) is always pulseFewer; one of D1/T1 is the other. */
+function assignRelations(rng) {
+  const flexFewer = pick(rng, ['D1', 'T1']), flexOther = flexFewer === 'D1' ? 'T1' : 'D1';
+  const rest = shuffle(rng, ['pulseMore', 'pulseMore', 'equal']);
+  const r = { G4: 'pulseFewer' }; r[flexFewer] = 'pulseFewer';
+  ['G1', 'G3', flexOther].forEach((k, i) => { r[k] = rest[i]; });
+  return r;
+}
+
+function rhythmOK(slots, o, beatSet) {
+  const c = slots.length;
+  if (c < 2) return false;
+  if (o.firstOnset === 'rhythmFirst' && slots[0] !== 0) return false;  // rhythm sounds before the first beat
+  const d = []; for (let i = 1; i < c; i++) d.push(slots[i] - slots[i - 1]);
+  if (c >= 3 && d.every(x => x === d[0])) return false;                // layer must not itself be a steady pulse
+  for (let i = 0; i + 2 < d.length; i++) if (d[i] === d[i + 1] && d[i + 1] === d[i + 2]) return false; // no four evenly spaced events in a row
+  const on = slots.filter(s => beatSet.has(s)).length, bt = c - on;
+  if (on < 1 || bt < 1) return false;                                  // sometimes on a beat, sometimes between
+  if (o.onMax != null && on / c > o.onMax + 1e-9) return false;
+  if (o.onMin != null && on / c < o.onMin - 1e-9) return false;
+  return true;
+}
+function genRhythm(rng, o) {
+  const beatSet = new Set(beatSlotList(o.B, o.phase));
+  for (let tries = 0; tries < 4000; tries++) {
+    const c = rint(rng, o.lo, o.hi);
+    const forced = o.firstOnset === 'rhythmFirst' ? [0] : [];
+    let pool = []; for (let s = 0; s < o.S; s++) if (forced.indexOf(s) < 0) pool.push(s);
+    pool = shuffle(rng, pool);
+    const slots = forced.concat(pool.slice(0, c - forced.length)).sort((a, b) => a - b);
+    if (slots.length === c && rhythmOK(slots, o, beatSet)) return slots;
+  }
+  return null;
+}
+const GEN_STATS = { relaxedOnShare: 0 };
+function genRhythmRobust(rng, o) {
+  let r = genRhythm(rng, o); if (r) return r;
+  if (o.onMin != null || o.onMax != null) { r = genRhythm(rng, Object.assign({}, o, { onMin: null, onMax: null })); if (r) { GEN_STATS.relaxedOnShare++; return r; } }
+  throw new Error('Could not generate a valid rhythm layer (count relation is never relaxed)');
+}
+function featuresOf(clip, extra) {
+  const B = clip.pulse.slots.length, phase = clip.pulse.slots[0], bs = new Set(clip.pulse.slots);
+  const rs = clip.rhythm.slots, on = rs.filter(s => bs.has(s)).length;
+  return Object.assign({
+    bpm: clip.bpm, beats: B, phase: phase, pulseVoice: clip.pulse.voice, rhythmVoice: clip.rhythm.voice,
+    rhythmCount: rs.length, countRel: rs.length < B ? 'pulseMore' : (rs.length === B ? 'equal' : 'pulseFewer'),
+    onBeat: on, betweenBeats: rs.length - on, rhythmDb: clip.rhythm.db,
+    firstSound: rs[0] < phase ? 'rhythm' : (rs[0] === phase ? 'together' : 'pulse'), beatOneOverlap: rs.indexOf(phase) >= 0
+  }, extra || {});
+}
+function makeSession(seed) {
+  const rng = mulberry32(seed);
+  const bal = vals => { const c = vals.map(() => 0); return { next() { const m = Math.min.apply(null, c); const ix = []; c.forEach((x, i) => { if (x === m) ix.push(i); }); const i = ix[Math.floor(rng() * ix.length)]; c[i]++; return vals[i]; }, note(v) { c[vals.indexOf(v)]++; } }; };
+  const s = { seed, rng, n: 0, bpms: [], current: null,
+    balPos: bal([0, 1]), balPos3: bal([0, 1, 2]), balSame: bal([true, false]), balA: bal(['tick', 'bell']), balT: bal(['pluck', 'whistle']) };
+  s.anchorPulse = pick(rng, ['tick', 'bell']);
+  s.rels = assignRelations(rng);
+  s.tdir = pick(rng, ['low', 'high']);   // transfer tempo direction; the same/different item changes tempo the OTHER way
+  s.baseBpm = () => { const b = pick(rng, [76, 82, 88]); s.bpms.push(b); return b; };
+  return s;
+}
+function newItemId(s, name, attempt) { s.n++; return name + '#' + attempt; }
+
+function genIdentify(s, name, attempt, o) {
+  const B = BEATS, S = 2 * B, phase = o.firstOnset === 'rhythmFirst' ? 1 : 0;
+  const pair = PAIRS[o.pair];
+  let pv = o.pulseVoice; if (pv) (o.pair === 'A' ? s.balA : s.balT).note(pv); else pv = (o.pair === 'A' ? s.balA : s.balT).next();
+  const rv = pair.filter(v => v !== pv)[0];
+  const cr = relRange(B, o.rel);
+  const rs = genRhythmRobust(s.rng, { S, B, phase, firstOnset: o.firstOnset, lo: cr[0], hi: cr[1], onMin: o.onMin, onMax: o.onMax });
+  const bpm = o.bpm || s.baseBpm();
+  const clip = { bpm, S, passes: 1, pulse: { voice: pv, slots: beatSlotList(B, phase) }, rhythm: { voice: rv, slots: rs, db: o.db || 0 } };
+  const pos = s.balPos.next();
+  return { id: newItemId(s, name, attempt), kind: 'identify', name, attempt, pair: o.pair, clip, pulseVoice: pv, rhythmVoice: rv,
+    order: pos === 0 ? [pv, rv] : [rv, pv], correct: pv, correctPos: pos,
+    features: featuresOf(clip, { rel: o.rel, pair: o.pair, optionPos: pos }) };
+}
+function genCompare(s, name, attempt, wantSame) {
+  const B = BEATS, S = 2 * B;
+  const pv = s.balA.next(), rv = PAIRS.A.filter(v => v !== pv)[0];
+  const bpmA = s.baseBpm();
+  const bpmB = wantSame ? bpmA : Math.round(bpmA * (s.tdir === 'low' ? 1.25 : 0.8));
+  if (!wantSame) s.bpms.push(bpmB);
+  const dA = pick(s.rng, REL);
+  const dB = pick(s.rng, REL.filter(d => d !== dA));
+  const mk = (d, bpm) => { const cr = relRange(B, d); const rs = genRhythmRobust(s.rng, { S, B, phase: 0, firstOnset: null, lo: cr[0], hi: cr[1] }); return { bpm, S, passes: 1, pulse: { voice: pv, slots: beatSlotList(B, 0) }, rhythm: { voice: rv, slots: rs, db: 0 } }; };
+  const A = mk(dA, bpmA), Bc = mk(dB, bpmB);
+  const pos = s.balPos.next();
+  return { id: newItemId(s, name, attempt), kind: 'compare', name, attempt, pair: 'A', clips: { A, B: Bc }, pulseVoice: pv, rhythmVoice: rv,
+    sameBeat: wantSame, optionOrder: pos === 0 ? ['same', 'different'] : ['different', 'same'], correct: wantSame ? 'same' : 'different', correctPos: pos,
+    features: { sameBeat: wantSame, bpmA, bpmB, bpmRatio: +(bpmB / bpmA).toFixed(3), relA: dA, relB: dB, countA: A.rhythm.slots.length, countB: Bc.rhythm.slots.length, pulseVoice: pv, optionPos: pos } };
+}
+function genBuild(s, name, attempt, o) {
+  const B = 4, S = 8, phase = 0, pair = PAIRS[o.pair];
+  const pv = o.pair === 'A' ? s.balA.next() : s.balT.next(), rv = pair.filter(v => v !== pv)[0];
+  const rs = genRhythmRobust(s.rng, { S, B, phase, firstOnset: null, lo: o.lo, hi: o.hi, onMin: o.onMin, onMax: o.onMax });
+  const bpm = o.bpm || s.baseBpm();
+  const clip = { bpm, S, passes: PASSES, pulse: { voice: pv, slots: beatSlotList(B, phase) }, rhythm: { voice: rv, slots: rs, db: 0 } };
+  return { id: newItemId(s, name, attempt), kind: 'build', name, attempt, pair: o.pair, clip, pulseVoice: pv, rhythmVoice: rv,
+    beatTarget: clip.pulse.slots.slice(), rhythmTarget: rs.slice(), features: featuresOf(clip, { pair: o.pair, passes: PASSES, onShare: +(rs.filter(x => clip.pulse.slots.indexOf(x) >= 0).length / rs.length).toFixed(2) }) };
+}
+function genLayerOptions(s, item) {
+  const S = item.clip.S, phase = item.clip.pulse.slots[0], bs = new Set(item.clip.pulse.slots), target = item.rhythmTarget;
+  const out = [target.slice()], seen = new Set([target.join(',')]);
+  const o = { phase, firstOnset: null };
+  for (const moves of [2, 3]) {
+    for (let t = 0; t < 800; t++) {
+      let cand = target.slice();
+      const idxs = shuffle(s.rng, cand.map((_, i) => i)).slice(0, moves);
+      let okk = true;
+      idxs.forEach(i => { const free = []; for (let x = 0; x < S; x++) if (cand.indexOf(x) < 0) free.push(x); if (!free.length) { okk = false; return; } cand[i] = pick(s.rng, free); });
+      if (!okk) continue;
+      cand = Array.from(new Set(cand)).sort((a, b) => a - b);
+      if (cand.length !== target.length || seen.has(cand.join(','))) continue;
+      if (!rhythmOK(cand, o, bs)) continue;
+      seen.add(cand.join(',')); out.push(cand); break;
+    }
+  }
+  if (out.length < 3) throw new Error('Could not generate distractors');
+  const order = shuffle(s.rng, out.map((slots, i) => ({ slots, correct: i === 0 })));
+  const want = s.balPos3.next();             // correct position balanced over all three slots
+  const ci = order.findIndex(x => x.correct);
+  const tmp = order[ci]; order[ci] = order[want]; order[want] = tmp;
+  return order;
+}
+function genRepair(s, name, attempt, o) {
+  const it = genBuild(s, name, attempt, o);
+  const S = 8, bs = new Set(it.beatTarget), t = it.rhythmTarget;
+  for (let k = 0; k < 400; k++) {
+    let start = t.slice();
+    const mi = Math.floor(s.rng() * start.length);
+    const dir = s.rng() < 0.5 ? -1 : 1, ns = start[mi] + dir;
+    if (ns < 0 || ns >= S || start.indexOf(ns) >= 0) continue;
+    start[mi] = ns;
+    const rem = start.filter((_, i) => i !== mi);
+    if (rem.length < 2) continue;
+    const ri = Math.floor(s.rng() * rem.length), removed = rem[ri];
+    start = start.filter(x => x !== removed);
+    if (sameSet(start, t)) continue;
+    it.repairStart = start.sort((a, b) => a - b);
+    it.repairEdits = { moved: { from: t[mi], to: ns }, removed: removed };
+    return it;
+  }
+  throw new Error('Could not generate repair start');
+}
+function validateItem(it) {
+  const bad = [];
+  const chk = (clip, label) => {
+    const B = clip.pulse.slots.length, ph = clip.pulse.slots[0], bs = new Set(clip.pulse.slots), rs = clip.rhythm.slots;
+    for (let i = 1; i < B; i++) if (clip.pulse.slots[i] - clip.pulse.slots[i - 1] !== 2) bad.push(label + ': pulse not even');
+    if (new Set(rs).size !== rs.length) bad.push(label + ': duplicate rhythm slots');
+    if (!rhythmOK(rs.slice().sort((a, b) => a - b), { phase: ph, firstOnset: null }, bs)) bad.push(label + ': rhythm layer violates constraints');
+    if (rs.some(x => x < 0 || x >= clip.S)) bad.push(label + ': slot out of range');
+    if (clip.pulse.voice === clip.rhythm.voice) bad.push(label + ': same voice');
+    if (![0, 5].includes(clip.rhythm.db)) bad.push(label + ': unexpected db');
+  };
+  if (it.clip) chk(it.clip, it.id);
+  if (it.clips) { chk(it.clips.A, it.id + 'A'); chk(it.clips.B, it.id + 'B'); }
+  return bad;
+}
+
+/* =====================================================================
+   Shared UI building blocks
+   ===================================================================== */
+const root = $('#screen');
+let session = null, idx = 0, locals = [], booted = false;
+const EVID = [];
+
+function makeGate(keys) {
+  const need = new Set(keys), fns = []; let open = false;
+  return { mark(k) { need.delete(k); if (!need.size && !open) { open = true; fns.forEach(f => f()); } }, onOpen(f) { fns.push(f); if (open) f(); }, get open() { return open; } };
+}
+
+/* status pill in the sound bar */
+(function wireStatus() {
+  const st = $('#status');
+  const text = { starting: 'Starting…', playing: 'Playing…', finished: 'Finished', stopped: 'Stopped', unavailable: 'Sound unavailable' };
+  Engine.on(e => { if (e.type === 'state') st.textContent = text[e.state] + (e.state === 'stopped' && e.reason === 'interrupted' ? ' (interrupted)' : ''); });
+})();
+$('#stopAll').addEventListener('click', () => { if (!Engine.stop('user')) $('#status').textContent = 'Nothing playing'; });
+$('#volume').addEventListener('input', e => { const v = Number(e.target.value); e.target.setAttribute('aria-valuetext', v + ' percent'); Engine.setVolume(v / 100); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) Engine.stop('interrupted'); });
+window.addEventListener('pagehide', () => Engine.stop('interrupted'));
+
+function playerWidget(o) {
+  let state = 'idle', played = false;
+  const stat = h('span', { class: 'pstat', text: 'Not played yet' });
+  const fill = h('i'); const bar = h('div', { class: 'pbar', 'aria-hidden': 'true', hidden: true }, fill);
+  const playBtn = h('button', { type: 'button', class: 'btn primary' }, '▶ Play');
+  const stopBtn = h('button', { type: 'button', class: 'btn quiet' }, '■ Stop'); stopBtn.disabled = true;
+  const errMsg = h('p');
+  const retry = h('button', { type: 'button', class: 'btn small' }, 'Try again');
+  const err = h('div', { class: 'perr', role: 'alert', hidden: true }, errMsg, h('p', { class: 'note', text: 'Check that your volume is up. On an iPhone, also check the silent switch. This is not counted as a wrong answer.' }), retry);
+  const box = h('div', { class: 'player', role: 'group', 'aria-label': o.title },
+    h('div', { class: 'ptitle', text: o.title }), o.desc ? h('div', { class: 'pdesc', text: o.desc }) : null,
+    h('div', { class: 'prow' }, playBtn, stopBtn, stat), bar, err);
+  function set(st) {
+    state = st;
+    playBtn.disabled = st === 'starting' || st === 'playing';
+    stopBtn.disabled = !(st === 'starting' || st === 'playing');
+    bar.hidden = st !== 'playing';
+    box.classList.toggle('heard', played);
+    const base = played ? '↻ Replay' : '▶ Play';
+    playBtn.textContent = st === 'stopped' && !played ? '▶ Play again' : base;
+    stat.textContent = { idle: played ? 'Heard ✓' : 'Not played yet', starting: 'Starting…', playing: 'Playing…', finished: 'Finished ✓', stopped: 'Stopped', unavailable: 'Sound unavailable' }[st];
+    if (st !== 'unavailable') err.hidden = true;
+  }
+  function start() { err.hidden = true; Engine.play(o.plan(), o.key); }
+  playBtn.addEventListener('click', start); retry.addEventListener('click', start);
+  stopBtn.addEventListener('click', () => Engine.stop('user'));
+  const off = Engine.on(e => {
+    if (e.key !== o.key) { if (e.type === 'state' && e.state === 'starting' && (state === 'playing' || state === 'starting')) set('stopped'); return; }
+    if (e.type === 'progress') { fill.style.width = Math.min(100, Math.max(0, e.pos / e.duration * 100)) + '%'; return; }
+    if (e.state === 'finished') { played = true; set('finished'); if (o.gate) o.gate.mark(o.key); if (o.onFinish) o.onFinish(); }
+    else if (e.state === 'unavailable') { set('unavailable'); errMsg.textContent = e.error && e.error.code === 'unsupported' ? 'This browser cannot play the lesson sounds. Try a current version of Chrome, Safari or Firefox.' : 'The sound could not start.'; err.hidden = false; logEv({ type: 'audio_void', key: o.key, note: String(e.error && e.error.message) }); }
+    else set(e.state);
+  });
+  o.local.push(off);
+  set('idle');
+  return { node: box, get played() { return played; }, start };
+}
+
+function makeChoice(name, legend, opts) {
+  const inputs = [], fs = h('fieldset', { class: 'choices' }, h('legend', { text: legend })); let cb = null;
+  opts.forEach((o, i) => {
+    const inp = h('input', { type: 'radio', name, value: o.value, id: name + '-' + i, disabled: true });
+    inp.addEventListener('change', () => cb && cb());
+    inputs.push(inp);
+    fs.append(h('label', { class: 'choice', for: name + '-' + i }, inp, h('span', { class: 'mark', 'aria-hidden': 'true' }), h('span', { class: 'cbody' }, o.node || o.label)));
+  });
+  return { node: fs, inputs, onChange(f) { cb = f; }, value() { const c = inputs.find(i => i.checked); return c ? c.value : null; }, setDisabled(b) { inputs.forEach(i => { i.disabled = b; }); }, lock() { inputs.forEach(i => { i.disabled = true; i.closest('label').classList.add('locked'); }); } };
+}
+
+function feedbackBox(ok, title, lines) {
+  return h('div', { class: 'feedback ' + (ok ? 'ok' : 'no'), tabindex: '-1', role: 'group', 'aria-label': 'Feedback' }, h('h2', { text: (ok ? '✓ ' : '✗ ') + title }), lines.map(t => h('p', { text: t })));
+}
+
+/* ---------- the four-beat row ----------
+   Four big boxes = the four beats. A narrow dashed space after each beat = "in between" that beat and the next.
+   Slot numbers are shared with the audio plan: slot 2k = beat k+1, slot 2k+1 = the space just after beat k+1.
+   The beat itself is always drawn (■); the learner only marks where the OTHER sound plays (●). */
+const slotName = s => (s % 2 === 0 ? 'on beat ' + (s / 2 + 1) : (s === 7 ? 'after beat 4' : 'between beat ' + ((s - 1) / 2 + 1) + ' and beat ' + ((s - 1) / 2 + 2)));
+const describeRow = slots => (slots.length ? slots.map(slotName).join(', ') : 'nowhere');
+function makeRow(cfg) {
+  const marks = new Set(cfg.marks || []), btns = [], node = h('div', { class: 'rowwrap' });
+  const row = h('div', { class: 'beatrow', role: 'group', 'aria-label': cfg.label });
+  const hit = (b, g) => { b.querySelector('.hm').textContent = g; };
+  for (let s = 0; s < 8; s++) {
+    const isBeat = s % 2 === 0, k = Math.floor(s / 2);
+    const b = h('button', { type: 'button', class: isBeat ? 'bcell' : 'gcell', 'data-slot': String(s), 'data-beat': String(k), 'aria-pressed': marks.has(s) ? 'true' : 'false', tabindex: s === 0 ? '0' : '-1',
+      'aria-label': isBeat ? 'Beat ' + (k + 1) + ' of 4, other sound plays on this beat' : (s === 7 ? 'After beat 4, other sound plays here' : 'Between beat ' + (k + 1) + ' and beat ' + (k + 2) + ', other sound plays here') },
+      isBeat ? h('span', { class: 'bm', 'aria-hidden': 'true', text: '■' }) : null, h('span', { class: 'hm', 'aria-hidden': 'true', text: marks.has(s) ? '●' : '' }));
+    b.disabled = cfg.disabled !== false;
+    b.addEventListener('click', () => { if (marks.has(s)) marks.delete(s); else marks.add(s); b.setAttribute('aria-pressed', marks.has(s) ? 'true' : 'false'); hit(b, marks.has(s) ? '●' : ''); if (cfg.onChange) cfg.onChange(); });
+    b.addEventListener('keydown', ev => {
+      let n = null; if (ev.key === 'ArrowRight') n = Math.min(7, s + 1); else if (ev.key === 'ArrowLeft') n = Math.max(0, s - 1); else if (ev.key === 'Home') n = 0; else if (ev.key === 'End') n = 7;
+      if (n != null) { ev.preventDefault(); btns.forEach((x, i) => { x.tabIndex = i === n ? 0 : -1; }); btns[n].focus(); }
+    });
+    b.addEventListener('focus', () => { btns.forEach((x, i) => { x.tabIndex = i === s ? 0 : -1; }); });
+    btns.push(b); row.append(b);
+  }
+  node.append(row, h('p', { class: 'legend', text: '■ Big boxes are the four beats. Dashed spaces are the moments in between. ● marks where the other sound plays.' }));
+  return {
+    node, btns,
+    marks: () => Array.from(marks).sort((a, b) => a - b),
+    enable() { btns.forEach(b => { b.disabled = false; }); },
+    lock() { btns.forEach(b => { b.disabled = true; }); },
+    playhead(beat) { btns.forEach(b => b.classList.toggle('now', beat != null && b.classList.contains('bcell') && Number(b.dataset.beat) === beat)); },
+    reveal(target) {
+      const T = new Set(target);
+      btns.forEach((b, s) => { b.classList.remove('extra', 'miss'); if (marks.has(s) && !T.has(s)) { b.classList.add('extra'); hit(b, '✕'); } else if (!marks.has(s) && T.has(s)) { b.classList.add('miss'); hit(b, '◌'); } });
+    }
+  };
+}
+function rowLegend() { return h('p', { class: 'legend', text: '● marked · ✕ marked, but not heard there · ◌ heard there, but not marked' }); }
+function staticRow(slots) {
+  const set = new Set(slots), w = h('div', { class: 'mrow', 'aria-hidden': 'true' });
+  for (let s = 0; s < 8; s++) { const beat = s % 2 === 0; w.append(h('div', { class: (beat ? 'mb' : 'mg') + (set.has(s) ? ' on' : '') }, beat ? h('span', { text: '■' }) : null, h('span', { text: set.has(s) ? '●' : '' }))); }
+  return w;
+}
+/* the playhead lights the whole current beat (not half-beat steps) and never indicates the answer */
+function drivePlayhead(row, key, plan, local) {
+  let raf = 0, active = false;
+  const loop = () => {
+    if (!active) return;
+    const p = Engine.pos();
+    if (p == null) { row.playhead(null); return; }
+    const t = p - LEAD, per = plan.S * plan.slotDur;
+    row.playhead(t < 0 || t >= per * plan.passes ? null : Math.floor((t % per) / (2 * plan.slotDur)));
+    raf = requestAnimationFrame(loop);
+  };
+  const off = Engine.on(e => {
+    if (e.type !== 'state') return;
+    if (e.key === key && e.state === 'playing') { active = true; cancelAnimationFrame(raf); raf = requestAnimationFrame(loop); }
+    else if (active) { active = false; cancelAnimationFrame(raf); row.playhead(null); }
+  });
+  local.push(() => { off(); active = false; cancelAnimationFrame(raf); });
+}
+
+function soloButtons(item, plans, local, extra) {
+  const row = h('div', { class: 'row' });
+  plans.forEach(p => row.append(h('button', { type: 'button', class: 'btn small', onclick: () => Engine.play(p.plan(), 'solo-' + p.id) }, '▶ ' + p.label)));
+  return row;
+}
+
+function logEv(e) {
+  const scr = SCREENS[idx] ? SCREENS[idx][0] : '-';
+  EVID.push(Object.assign({ n: EVID.length + 1, screen: scr }, e));
+  renderDebug();
+}
+function renderDebug() {
+  if (!DEBUG) return;
+  const d = $('#debug');
+  if (!d.firstChild) {
+    d.className = 'debug'; d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Facilitator panel');
+    d.append(h('strong', { text: 'Facilitator panel (debug=1) · ' }), h('span', { id: 'dbgMeta' }), h('div', { class: 'prow' },
+      h('button', { type: 'button', class: 'btn small', id: 'dbgFail', onclick: () => { Engine.simulateFailureOnce(); $('#dbgFail').textContent = 'Failure armed for next Play'; } }, 'Simulate audio failure on next Play')), h('pre', { id: 'dbgLog' }));
+  }
+  $('#dbgMeta').textContent = 'seed ' + session.seed + ' · beats ' + BEATS + ' · passes ' + PASSES;
+  $('#dbgLog').textContent = EVID.map(e => JSON.stringify(e)).join('\n');
+}
+
+/* =====================================================================
+   Screens
+   ===================================================================== */
+const MAX_ATTEMPTS = 2;
+const STAGES = ['Listen', 'Spot what stays steady', 'Practice', 'Build', 'A new example'];
+function head(eyebrow, title, sub, extra) {
+  return [h('p', { class: 'eyebrow', text: eyebrow }), extra, h('h1', { class: 'title', text: title }), sub ? h('p', { class: 'sub', text: sub }) : null].filter(Boolean);
+}
+
+/* -- 1. Aural anchor: no answer legend, no beat row, no names yet -- */
+function screenAnchor() {
+  const clip = session.anchor.clip, gate = makeGate(['ex1', 'ex2']);
+  const p1 = playerWidget({ key: 'ex1', title: 'Example 1', desc: 'One sound, repeating.', plan: () => buildPlan(clip, 'pulse'), gate, local: locals });
+  const p2 = playerWidget({ key: 'ex2', title: 'Example 2', desc: 'The same repeating sound, with another sound joining in.', plan: () => buildPlan(clip, 'both'), gate, local: locals });
+  const next = h('button', { type: 'button', class: 'btn accent', onclick: () => go(idx + 1) }, 'Continue →'); next.disabled = true;
+  const note = h('p', { class: 'gate', text: '🔒 Listen to both examples all the way through to continue.' });
+  gate.onOpen(() => { next.disabled = false; note.textContent = '✓ Both examples heard. You can continue, or replay them first.'; announce('Both examples heard. Continue is now available.'); });
+  root.append(...head('Rhythm · Lesson 1', 'Listen first.', 'You will hear two short examples. There is nothing to answer yet — just listen.'),
+    h('div', { class: 'panel' }, h('div', { class: 'cols2' }, p1.node, p2.node), note, h('p', { class: 'note', text: 'Headphones help. Replaying is free.' }), h('div', { class: 'actions' }, next)));
+}
+
+/* -- generic "which sound is the steady one?" item -- */
+function identifyScreen(cfg) {
+  let attempt = 0, misses = 0;
+  const host = h('div', { class: 'panel' });
+  root.append(...head(cfg.eyebrow, cfg.title, cfg.sub, cfg.newNote ? h('span', { class: 'newnote', text: cfg.newNote }) : null), host);
+  const local = []; locals.push(() => local.splice(0).forEach(f => f()));
+  function mount() {
+    local.splice(0).forEach(f => f()); Engine.stop('replace', true); host.replaceChildren();
+    attempt++;
+    const item = cfg.make(attempt); session.current = item;
+    const bt = cfg.terms ? 'beat' : 'steady sound', ot = cfg.terms ? 'rhythm' : 'other sound';
+    const gate = makeGate(['mix']);
+    const pw = playerWidget({ key: 'mix', title: 'Listen', desc: 'Two sounds play together. Listen all the way through.', plan: () => buildPlan(item.clip, 'both'), gate, local });
+    const keyRow = h('div', { class: 'key' }, h('span', { text: 'Meet the sounds:' }), item.order.slice().sort().map(v => h('button', { type: 'button', class: 'btn small', onclick: () => Engine.play(singleHitPlan(v), 'key-' + v) }, '▶ ' + voiceLabel(v))));
+    const choice = makeChoice('c-' + item.id.replace('#', '-'), 'Which sound is the ' + bt + '?', item.order.map(v => ({ value: v, label: cap(voiceLabel(v)) })));
+    const gateNote = h('p', { class: 'gate', text: '🔒 Your answer unlocks when the example has played all the way through.' });
+    const check = h('button', { type: 'button', class: 'btn primary' }, 'Check my answer'); check.disabled = true;
+    const fbHost = h('div'), actions = h('div', { class: 'actions' }, check);
+    let unlocked = false, done = false;
+    const upd = () => { check.disabled = !(unlocked && choice.value() && !done); };
+    gate.onOpen(() => { unlocked = true; choice.setDisabled(false); gateNote.textContent = '✓ Unlocked. Choose an answer, then press Check.'; announce('Example finished. You can choose an answer now.'); upd(); });
+    choice.onChange(upd);
+    check.addEventListener('click', () => {
+      if (done) return; const resp = choice.value(); if (!resp) return; done = true; choice.lock(); check.hidden = true;
+      const ok = resp === item.correct, f = item.features;
+      logEv({ type: 'response', kind: cfg.kind, item: item.id, attempt, firstConfirmed: attempt === 1, response: resp, correct: ok, features: f });
+      const p = voiceLabel(item.pulseVoice), r = voiceLabel(item.rhythmVoice), lines = [];
+      if (ok) lines.push(cfg.terms ? 'Yes — ' + p + ' is the beat. Its sounds stay evenly spaced, even while ' + r + ' plays a pattern that keeps changing.' : 'Yes — ' + p + ' stays evenly spaced from start to finish, while ' + r + ' plays a pattern that keeps changing.');
+      else lines.push(cap(p) + ' is the ' + bt + '. Its sounds stay evenly spaced from start to finish, while ' + r + ' plays a pattern that keeps changing.');
+      const extra = [];
+      if (f.rhythmDb > 0) extra.push(cap(r) + ' was louder, but being louder does not make a sound the ' + bt + '. Even spacing does.');
+      if (f.firstSound === 'rhythm') extra.push(cap(r) + ' sounded first, but the ' + bt + ' is not always the first sound you hear.');
+      if (f.countRel === 'pulseFewer') extra.push(cap(r) + ' played more sounds, but being busier does not make a sound the ' + bt + '.');
+      if (f.onBeat > 0) extra.push('Some of ' + r + '’s sounds landed exactly with a ' + (cfg.terms ? 'beat' : 'steady sound') + '. That is fine: ' + (cfg.terms ? 'rhythm sounds can land on a beat or between beats.' : 'the other sound can land together with the steady one, or between its sounds.'));
+      extra.slice(0, 2).forEach(t => lines.push(t));
+      const fb = feedbackBox(ok, ok ? 'That’s right' : 'Not quite', lines); fbHost.replaceChildren(fb);
+      const row = h('div', { class: 'row' });
+      if (!ok) {
+        fb.append(h('p', { class: 'note', text: 'Hear them one at a time:' }), soloButtons(item, [
+          { id: 'p', label: 'Hear ' + p + ' alone', plan: () => buildPlan(item.clip, 'pulse') },
+          { id: 'r', label: 'Hear ' + r + ' alone', plan: () => buildPlan(item.clip, 'rhythm') },
+          { id: 'b', label: 'Hear both again', plan: () => buildPlan(item.clip, 'both') }], local));
+        misses++;
+      }
+      actions.replaceChildren();
+      if (!ok && attempt < MAX_ATTEMPTS) actions.append(h('button', { type: 'button', class: 'btn accent', onclick: mount }, 'Try a fresh example →'));
+      else actions.append(h('button', { type: 'button', class: 'btn accent', onclick: () => cfg.done({ misses }) }, 'Continue →'));
+      fb.focus(); announce(ok ? 'Correct.' : 'Not quite.');
+    });
+    host.append(pw.node, keyRow, gateNote, choice.node, fbHost, actions);
+    renderDebug();
+  }
+  mount();
+}
+
+function screenSpot() {
+  identifyScreen({ eyebrow: 'Step 2 · Spot what stays steady', title: 'Which sound stays steady?', kind: 'recognition', terms: false,
+    sub: 'A new example: two different sounds play together. Listen all the way through, then choose the sound that keeps the same even spacing from start to finish.',
+    make: a => genIdentify(session, 'D1', a, { pair: 'A', rel: session.rels.D1, firstOnset: null, pulseVoice: a === 1 ? (session.anchorPulse === 'tick' ? 'bell' : 'tick') : undefined }),
+    done: () => go(idx + 1) });
+}
+
+function screenNames() {
+  const it = session.current, local = locals;
+  const p = voiceLabel(it.pulseVoice), r = voiceLabel(it.rhythmVoice);
+  const row = soloButtons(it, [
+    { id: 'p', label: 'Hear the beat only', plan: () => buildPlan(it.clip, 'pulse') },
+    { id: 'r', label: 'Hear the rhythm only', plan: () => buildPlan(it.clip, 'rhythm') },
+    { id: 'b', label: 'Hear both', plan: () => buildPlan(it.clip, 'both') }], local);
+  root.append(...head('Step 3 · Names for what you heard', 'Beat and rhythm', 'Musicians have a name for each of the two things you were listening to.'),
+    h('div', { class: 'panel' },
+      h('div', { class: 'defs' },
+        h('div', { class: 'def' }, h('h2', { text: 'Beat' }), h('p', { text: 'The steady pulse underneath the music. Its sounds are evenly spaced, and it keeps going while other sounds change.' })),
+        h('div', { class: 'def' }, h('h2', { text: 'Rhythm' }), h('p', { text: 'The pattern of when sounds happen over the beat. A rhythm sound can land right on a beat, or in between beats.' }))),
+      h('p', { class: 'note', text: 'In your last example, ' + p + ' played the beat and ' + r + ' played the rhythm.' }), row,
+      h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn accent', onclick: () => go(idx + 1) }, 'Continue →'))));
+}
+
+function practiceId(n) { return 'Step 4 · Practice ' + n + ' of 4'; }
+function screenG1() { identifyScreen({ eyebrow: practiceId(1), title: 'Which sound is the beat?', sub: 'New example. Listen all the way through, then choose.', kind: 'recognition', terms: true,
+  make: a => genIdentify(session, 'G1', a, { pair: 'A', rel: session.rels.G1, firstOnset: 'rhythmFirst' }), done: () => go(idx + 1) }); }
+function screenG3() { identifyScreen({ eyebrow: practiceId(3), title: 'Which sound is the beat?', sub: 'Another new example. Listen all the way through, then choose.', kind: 'recognition', terms: true,
+  make: a => genIdentify(session, 'G3', a, { pair: 'A', rel: session.rels.G3, firstOnset: null, db: 5 }), done: () => go(idx + 1) }); }
+function screenG4() { identifyScreen({ eyebrow: practiceId(4), title: 'Which sound is the beat?', sub: 'One more. Listen all the way through, then choose.', kind: 'recognition', terms: true,
+  make: a => genIdentify(session, 'G4', a, { pair: 'A', rel: session.rels.G4, firstOnset: null }), done: () => go(idx + 1) }); }
+
+/* -- same / different beat -- */
+function screenG2() {
+  let attempt = 0, misses = 0, lastSame = null;
+  const host = h('div', { class: 'panel' });
+  root.append(...head(practiceId(2), 'Did the beat change?', 'Listen to A, then B. Decide whether the beat stayed the same.'), host);
+  const local = []; locals.push(() => local.splice(0).forEach(f => f()));
+  function mount() {
+    local.splice(0).forEach(f => f()); Engine.stop('replace', true); host.replaceChildren(); attempt++;
+    const want = attempt === 1 ? session.balSame.next() : !lastSame; if (attempt > 1) session.balSame.note(want); lastSame = want;
+    const item = genCompare(session, 'G2', attempt, want); session.current = item;
+    const p = voiceLabel(item.pulseVoice), gate = makeGate(['A', 'B']);
+    const pa = playerWidget({ key: 'A', title: 'Example A', plan: () => buildPlan(item.clips.A, 'both'), gate, local });
+    const pb = playerWidget({ key: 'B', title: 'Example B', plan: () => buildPlan(item.clips.B, 'both'), gate, local });
+    const lab = { same: 'The beat is the same', different: 'The beat is different' };
+    const choice = makeChoice('c-' + item.id.replace('#', '-'), 'In both examples, the beat is played by ' + p + '. Did the beat change from A to B?', item.optionOrder.map(v => ({ value: v, label: lab[v] })));
+    const gateNote = h('p', { class: 'gate', text: '🔒 Your answer unlocks after you have heard both A and B all the way through.' });
+    const check = h('button', { type: 'button', class: 'btn primary' }, 'Check my answer'); check.disabled = true;
+    const fbHost = h('div'), actions = h('div', { class: 'actions' }, check);
+    let unlocked = false, done = false; const upd = () => { check.disabled = !(unlocked && choice.value() && !done); };
+    gate.onOpen(() => { unlocked = true; choice.setDisabled(false); gateNote.textContent = '✓ Unlocked. Choose an answer, then press Check.'; announce('Both examples heard. You can choose an answer now.'); upd(); });
+    choice.onChange(upd);
+    check.addEventListener('click', () => {
+      if (done) return; const resp = choice.value(); if (!resp) return; done = true; choice.lock(); check.hidden = true;
+      const ok = resp === item.correct; logEv({ type: 'response', kind: 'discrimination', item: item.id, attempt, firstConfirmed: attempt === 1, response: resp, correct: ok, features: item.features });
+      let lines;
+      if (item.sameBeat) lines = [ok ? 'Yes — the beat stayed the same.' : 'Not quite — the beat stayed the same.', cap(p) + ' kept exactly the same spacing in A and B. Only the other sound’s pattern changed. A busier or different rhythm does not change the beat.'];
+      else lines = [ok ? 'Yes — the beat changed.' : 'Not quite — the beat changed.', 'In B, ' + p + ' is ' + (item.features.bpmB > item.features.bpmA ? 'faster' : 'slower') + ' than in A. Listen to the beat alone in each to hear it.'];
+      const fb = feedbackBox(ok, ok ? 'That’s right' : 'Not quite', lines); fbHost.replaceChildren(fb);
+      if (!ok) { fb.append(h('p', { class: 'note', text: 'Hear just the beat in each example:' }), soloButtons(item, [
+        { id: 'A', label: 'A: beat only', plan: () => buildPlan(item.clips.A, 'pulse') }, { id: 'B', label: 'B: beat only', plan: () => buildPlan(item.clips.B, 'pulse') }], local)); misses++; }
+      actions.replaceChildren();
+      if (!ok && attempt < MAX_ATTEMPTS) actions.append(h('button', { type: 'button', class: 'btn accent', onclick: mount }, 'Try a fresh example →'));
+      else actions.append(h('button', { type: 'button', class: 'btn accent', onclick: () => go(idx + 1) }, 'Continue →'));
+      fb.focus(); announce(ok ? 'Correct.' : 'Not quite.');
+    });
+    host.append(h('div', { class: 'cols2' }, pa.node, pb.node), gateNote, choice.node, fbHost, actions);
+    renderDebug();
+  }
+  mount();
+}
+
+/* -- the four-beat row: build the rhythm (A), pick the matching row (B), repair it (T2) -- */
+function diagnoseRow(m, t) {
+  const miss = t.filter(x => m.indexOf(x) < 0).length, wrong = m.filter(x => t.indexOf(x) < 0);
+  const sideSwap = wrong.length > 0 && wrong.every(x => t.indexOf(x ^ 1) >= 0 && m.indexOf(x ^ 1) < 0);
+  if (sideSwap) return 'Some marks are on the right beat but on the wrong side of it: a sound right on a beat is different from one that comes just after it. Listen again to tell them apart.';
+  const parts = [];
+  if (wrong.length) parts.push(wrong.length + ' of your marks ' + (wrong.length === 1 ? 'is' : 'are') + ' in the wrong place (✕)');
+  if (miss) parts.push(miss + ' place' + (miss === 1 ? '' : 's') + (miss === 1 ? ' was' : ' were') + ' missed (◌)');
+  return 'The other sound played in ' + t.length + ' place' + (t.length === 1 ? '' : 's') + '. ' + cap(parts.join(', and ')) + '.';
+}
+function gridScreen(cfg) {
+  let attempt = 0, misses = 0;
+  const host = h('div', { class: 'panel' });
+  root.append(...head(cfg.eyebrow, cfg.title, cfg.sub, cfg.newNote ? h('span', { class: 'newnote', text: cfg.newNote }) : null), host);
+  const local = []; locals.push(() => local.splice(0).forEach(f => f()));
+  function mount() {
+    local.splice(0).forEach(f => f()); Engine.stop('replace', true); host.replaceChildren(); attempt++;
+    const item = cfg.make(attempt); session.current = item;
+    const gate = makeGate(['mix']), plan = buildPlan(item.clip, 'both');
+    const pw = playerWidget({ key: 'mix', title: 'Listen', desc: cfg.playDesc, plan: () => plan, gate, local });
+    let unlocked = false, done = false;
+    const check = h('button', { type: 'button', class: 'btn primary' }, 'Check my row');
+    const upd = () => { check.disabled = !(unlocked && !done && cfg.ready(row)); };
+    const row = makeRow({ label: cfg.rowLabel, marks: cfg.start(item), onChange: upd });
+    drivePlayhead(row, 'mix', plan, local);
+    const always = cfg.always ? soloButtons(item, cfg.always(item), local) : null;
+    const gateNote = h('p', { class: 'gate', text: '🔒 The row unlocks when the example has played all the way through.' });
+    const fbHost = h('div'), actions = h('div', { class: 'actions' }, check);
+    gate.onOpen(() => { unlocked = true; row.enable(); gateNote.textContent = '✓ Unlocked. Tap the row to mark where the other sound plays, then press Check.'; announce('Example finished. The row is unlocked.'); upd(); });
+    check.disabled = true;
+    check.addEventListener('click', () => {
+      if (done) return; done = true; row.lock(); check.hidden = true;
+      const r = cfg.evaluate(row, item), ok = r.ok;
+      logEv({ type: 'response', kind: cfg.kind, item: item.id, attempt, firstConfirmed: attempt === 1, response: r.response, correct: ok, features: item.features });
+      const fb = feedbackBox(ok, ok ? 'That’s right' : 'Not quite', r.lines); fbHost.replaceChildren(fb);
+      if (r.reveal) row.reveal(r.reveal);
+      if (!ok) {
+        fb.append(rowLegend());
+        if (cfg.solos) fb.append(h('p', { class: 'note', text: 'Hear them one at a time:' }), soloButtons(item, cfg.solos(item), local));
+        misses++;
+      }
+      actions.replaceChildren();
+      if (!ok && attempt < MAX_ATTEMPTS) actions.append(h('button', { type: 'button', class: 'btn accent', onclick: mount }, 'Try a fresh example →'));
+      else actions.append(h('button', { type: 'button', class: 'btn accent', onclick: () => go(idx + 1) }, 'Continue →'));
+      fb.focus(); announce(ok ? 'Correct.' : 'Not quite.');
+    });
+    host.append(...[pw.node, h('p', { class: 'prompt', text: cfg.prompt(item) }), always, gateNote, row.node, fbHost, actions].filter(Boolean));
+    renderDebug();
+  }
+  mount();
+}
+const rhythmOnly = it => [{ id: 'r', label: 'Hear ' + voiceLabel(it.rhythmVoice) + ' alone', plan: () => buildPlan(it.clip, 'rhythm') }];
+const allSolos = it => [{ id: 'p', label: 'Hear the beat alone', plan: () => buildPlan(it.clip, 'pulse') }, { id: 'r', label: 'Hear the rhythm alone', plan: () => buildPlan(it.clip, 'rhythm') }, { id: 'b', label: 'Hear both', plan: () => buildPlan(it.clip, 'both') }];
+function rowOutcome(g, it, okText) {
+  const m = g.marks(), t = it.rhythmTarget, ok = sameSet(m, t);
+  return { ok, response: m, reveal: t, lines: ok ? [okText] : [diagnoseRow(m, t), 'The other sound played: ' + describeRow(t) + '.'] };
+}
+
+function screenBuildA() {
+  gridScreen({ eyebrow: 'Step 5 · Build', title: 'Build the rhythm row', kind: 'construction', playDesc: 'The same four beats play twice. Build the row for one time through.',
+    sub: 'The big boxes are the four beats. The dashed spaces are the moments in between. Listen, then mark every place the other sound plays.',
+    make: a => genBuild(session, 'BA', a, { pair: 'A', lo: 3, hi: 3, onMax: 0.4 }),
+    prompt: it => 'The beat is played by ' + voiceLabel(it.pulseVoice) + '. Mark where ' + voiceLabel(it.rhythmVoice) + ' plays.',
+    rowLabel: 'Four-beat row', start: () => [], ready: g => g.marks().length >= 1, always: rhythmOnly,
+    evaluate: (g, it) => { const t = it.rhythmTarget, on = t.filter(x => x % 2 === 0).length;
+      return rowOutcome(g, it, cap(voiceLabel(it.rhythmVoice)) + ' played ' + on + ' time' + (on === 1 ? '' : 's') + ' right on a beat and ' + (t.length - on) + ' time' + (t.length - on === 1 ? '' : 's') + ' in between.'); },
+    solos: allSolos });
+}
+
+function screenBuildB() {
+  let attempt = 0, misses = 0;
+  const host = h('div', { class: 'panel' });
+  root.append(...head('Step 5 · Build', 'Pick the matching row', 'Every row below shows the same four beats. The rows differ in where the other sound plays. Listen, then choose the row that matches.'), host);
+  const local = []; locals.push(() => local.splice(0).forEach(f => f()));
+  function mount() {
+    local.splice(0).forEach(f => f()); Engine.stop('replace', true); host.replaceChildren(); attempt++;
+    const item = genBuild(session, 'BB', attempt, { pair: 'A', lo: 3, hi: 3, onMax: 0.4 }); session.current = item;
+    const opts = genLayerOptions(session, item); item.options = opts.map(o => o.slots);
+    const plan = buildPlan(item.clip, 'both'), gate = makeGate(['mix']);
+    const pw = playerWidget({ key: 'mix', title: 'Listen', desc: 'The same four beats play twice.', plan: () => plan, gate, local });
+    const rv = voiceLabel(item.rhythmVoice);
+    const solo = soloButtons(item, rhythmOnly(item), local);
+    const choice = makeChoice('c-' + item.id.replace('#', '-'), 'Which row shows where ' + rv + ' plays?', opts.map((o, i) => ({ value: String(i), node: h('span', { class: 'opt-card' }, h('span', { class: 'optname', 'aria-hidden': 'true', text: 'Row ' + (i + 1) }), staticRow(o.slots), h('span', { class: 'sr-only', text: 'Row ' + (i + 1) + ': the other sound plays ' + describeRow(o.slots) + '.' })) })));
+    const gateNote = h('p', { class: 'gate', text: '🔒 Your answer unlocks when the example has played all the way through.' });
+    const check = h('button', { type: 'button', class: 'btn primary' }, 'Check my answer'); check.disabled = true;
+    const fbHost = h('div'), actions = h('div', { class: 'actions' }, check);
+    let unlocked = false, done = false; const upd = () => { check.disabled = !(unlocked && choice.value() && !done); };
+    gate.onOpen(() => { unlocked = true; choice.setDisabled(false); gateNote.textContent = '✓ Unlocked. Choose a row, then press Check.'; announce('Example finished. You can choose a row now.'); upd(); });
+    choice.onChange(upd);
+    check.addEventListener('click', () => {
+      if (done) return; const resp = choice.value(); if (resp == null) return; done = true; choice.lock(); check.hidden = true;
+      const chosen = opts[Number(resp)], ok = chosen.correct, f = item.features;
+      logEv({ type: 'response', kind: 'construction', item: item.id, attempt, firstConfirmed: attempt === 1, response: chosen.slots, correct: ok, features: f });
+      const lines = [ok ? 'Yes — that is where ' + rv + ' played.' : 'The other sound played: ' + describeRow(item.rhythmTarget) + '.', f.onBeat + ' of its sounds landed right on a beat and ' + f.betweenBeats + ' fell in between.'];
+      const fb = feedbackBox(ok, ok ? 'That’s right' : 'Not quite', lines); fbHost.replaceChildren(fb);
+      if (!ok) { fb.append(h('p', { class: 'note', text: 'The matching row is:' }), staticRow(item.rhythmTarget), h('p', { class: 'note', text: 'Hear them one at a time:' }), soloButtons(item, [
+        { id: 'p', label: 'Hear the beat alone', plan: () => buildPlan(item.clip, 'pulse') }, { id: 'r', label: 'Hear the rhythm alone', plan: () => buildPlan(item.clip, 'rhythm') }], local)); misses++; }
+      actions.replaceChildren();
+      if (!ok && attempt < MAX_ATTEMPTS) actions.append(h('button', { type: 'button', class: 'btn accent', onclick: mount }, 'Try a fresh example →'));
+      else actions.append(h('button', { type: 'button', class: 'btn accent', onclick: () => go(idx + 1) }, 'Continue →'));
+      fb.focus(); announce(ok ? 'Correct.' : 'Not quite.');
+    });
+    host.append(pw.node, h('p', { class: 'prompt', text: 'The beat is played by ' + voiceLabel(item.pulseVoice) + '.' }), solo, gateNote, choice.node, fbHost, actions);
+    renderDebug();
+  }
+  mount();
+}
+
+/* -- fresh-example check: new sounds, new speed, different density and onset relation -- */
+function transferBpm() {
+  const pre = session.bpms.slice();
+  const pool = session.tdir === 'low' ? [56, 58, 60] : [112, 116, 120];
+  const c = pool.filter(b => pre.every(p => Math.max(p, b) / Math.min(p, b) >= 1.24));
+  if (!c.length) throw new Error('No transfer tempo is 1.24x away from every earlier tempo');
+  return pick(session.rng, c);
+}
+function screenT1() {
+  const tb = transferBpm(); session.transferBpm = tb;
+  identifyScreen({ eyebrow: 'Step 6 · A new example', newNote: 'New sounds. A different speed.', title: 'Which sound is the beat?', sub: 'Listen all the way through, then choose.', kind: 'transfer', terms: true,
+    make: a => genIdentify(session, 'T1', a, { pair: 'T', rel: session.rels.T1, firstOnset: null, onMin: 0.4, bpm: tb }), done: () => go(idx + 1) });
+}
+function screenT2() {
+  gridScreen({ eyebrow: 'Step 6 · A new example', newNote: 'New sounds. A different speed.', title: 'Fix the rhythm row', kind: 'transfer', playDesc: 'The same four beats play twice.',
+    sub: 'The row below has some mistakes. Listen, then tap the row so it matches where the other sound plays.',
+    make: a => genRepair(session, 'T2', a, { pair: 'T', lo: 5, hi: 5, onMin: 0.5, onMax: 0.8, bpm: session.transferBpm }),
+    prompt: it => 'The beat is played by ' + voiceLabel(it.pulseVoice) + '. The marks show where ' + voiceLabel(it.rhythmVoice) + ' plays, but some are wrong.',
+    rowLabel: 'Four-beat row to fix', start: it => it.repairStart, ready: () => true,
+    evaluate: (g, it) => rowOutcome(g, it, 'The row now matches what you heard. Some of the other sound’s hits land on a beat and some fall in between.'),
+    solos: allSolos });
+}
+
+function screenDone() {
+  root.append(...head('Lesson complete', 'You have finished the first lesson.', null),
+    h('div', { class: 'panel' }, h('div', { class: 'big', 'aria-hidden': 'true', text: '♫' }), h('h2', { text: 'The ideas to keep' }),
+      h('ul', null,
+        h('li', { text: 'The beat is the steady pulse underneath. Its sounds stay evenly spaced.' }),
+        h('li', { text: 'The rhythm is the pattern of sounds over the beat. A rhythm sound can land on a beat or in between beats.' }),
+        h('li', { text: 'A sound is not the beat just because it is louder, busier, or first. The even spacing is what makes it the beat.' })),
+      h('p', { class: 'note', text: 'Finishing the activities is not the same as having mastered them. You will meet these ideas again in later lessons. If some examples felt tricky, that is normal.' }),
+      h('div', { class: 'actions' }, h('button', { type: 'button', class: 'btn accent', onclick: restart }, 'Replay with new examples'))));
+  logEv({ type: 'lesson_finished' });
+}
+
+const SCREENS = [
+  ['anchor', screenAnchor, 0], ['spot', screenSpot, 1], ['names', screenNames, 1],
+  ['g1', screenG1, 2], ['g2', screenG2, 2], ['g3', screenG3, 2], ['g4', screenG4, 2],
+  ['buildA', screenBuildA, 3], ['buildB', screenBuildB, 3], ['t1', screenT1, 4], ['t2', screenT2, 4], ['done', screenDone, 4]
+];
+(function buildSteps() { const ol = $('#steps'); STAGES.forEach((s, i) => ol.append(h('li', { 'data-stage': String(i) }, h('b', { 'aria-hidden': 'true', text: String(i + 1) }), h('span', { text: s })))); })();
+
+function go(i) {
+  locals.splice(0).forEach(f => { try { f(); } catch (_) {} });
+  Engine.stop('navigate');
+  idx = i; const sc = SCREENS[i];
+  root.replaceChildren();
+  const pct = Math.round(i / (SCREENS.length - 1) * 100);
+  $('#progress').style.width = pct + '%'; $('#progressTrack').setAttribute('aria-valuenow', String(pct));
+  $('#stepLabel').textContent = 'Step ' + (sc[2] + 1) + ' of ' + STAGES.length + ' · ' + STAGES[sc[2]];
+  document.querySelectorAll('#steps li').forEach((li, k) => { li.classList.toggle('done', k < sc[2]); if (k === sc[2]) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current'); });
+  sc[1]();
+  if (booted) { const hd = root.querySelector('h1'); if (hd) { hd.tabIndex = -1; hd.focus({ preventScroll: true }); } window.scrollTo(0, 0); }
+  renderDebug();
+}
+function restart() {
+  Engine.stop('restart'); EVID.length = 0;
+  session = makeSession(FIXED_SEED != null ? FIXED_SEED : newSeed());
+  initAnchor(); go(0);
+}
+function initAnchor() {
+  const B = BEATS, S = 2 * B, bpm = session.baseBpm(), cr = relRange(B, pick(session.rng, REL));
+  const pv = session.anchorPulse, rv = PAIRS.A.filter(v => v !== pv)[0];
+  const rs = genRhythmRobust(session.rng, { S, B, phase: 0, firstOnset: null, lo: cr[0], hi: cr[1] });
+  session.anchor = { clip: { bpm, S, passes: 1, pulse: { voice: pv, slots: beatSlotList(B, 0) }, rhythm: { voice: rv, slots: rs, db: 0 } } };
+}
+$('#startOver').addEventListener('click', restart);
