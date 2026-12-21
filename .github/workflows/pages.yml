@@ -1,7 +1,7 @@
 name: Deploy Tinig Production Tracker
 on:
   push:
-    branches: [feature/production-tracker]
+    branches: [main]
     paths:
       - 'index.html'
       - '.github/workflows/pages.yml'
